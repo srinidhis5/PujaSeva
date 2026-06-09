@@ -1,0 +1,21 @@
+{
+  "name": "divine-connect-workspace",
+  "private": true,
+  "workspaces": [
+    "./divine-connect-main"
+  ],
+  "scripts": {
+    "dev": "cd divine-connect-main && npm run dev",
+    "dev:frontend": "cd divine-connect-main && npm run dev",
+    "dev:backend": "node server/server.js",
+    "build": "cd divine-connect-main && npm run build",
+    "lint": "cd divine-connect-main && npm run lint",
+    "audit": "cd divine-connect-main && npm audit"
+  },
+  "devDependencies": {
+    "vercel": "^54.9.0"
+  },
+  "dependencies": {
+    "mongodb": "^7.2.0"
+  }
+}

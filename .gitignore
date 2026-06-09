@@ -1,0 +1,10 @@
+node_modules
+dist
+*.log
+*.local
+server/data/*.json
+
+.vercel
+
+divine-connect-main/.env
+divine-connect-main/.env.production

@@ -1,0 +1,21 @@
+export type Priest = {
+  id: string;
+  name: string;
+  image: string;
+  rating: number;
+  reviews: number;
+  location: string;
+  address?: string;
+  distance: string;
+  experience: string;
+  specialties: string[];
+  pujaCounts?: Record<string, number>;
+  priceRange: string;
+  available: boolean;
+  bio: string;
+  languages: string[];
+  education: string;
+  phone: string;
+  email: string;
+  isSample?: boolean;
+};
