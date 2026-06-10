@@ -26,6 +26,7 @@ const normalizePriest = (raw: Record<string, unknown>): Priest => ({
   distance: String(raw.distance ?? "Nearby"),
   experience: String(raw.experience ?? raw.yearsOfExperience ?? "Experience pending"),
   specialties: toStringArray(raw.specialties ?? raw.services, ["General Puja"]),
+  serviceModes: toStringArray(raw.serviceModes ?? raw.serviceMode ?? raw.modes, ["In Person", "Virtual"]),
   pujaCounts:
     raw.pujaCounts && typeof raw.pujaCounts === "object"
       ? Object.fromEntries(

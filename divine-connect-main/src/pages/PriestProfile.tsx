@@ -16,7 +16,8 @@ import {
   ArrowLeft,
   Calendar,
   MessageCircle,
-  ExternalLink
+  ExternalLink,
+  Video
 } from "lucide-react";
 import { usePriest } from "@/lib/priests";
 
@@ -56,6 +57,7 @@ const PriestProfile = () => {
   const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapAddress)}`;
   const phoneDigits = priest.phone.replace(/\D/g, "");
   const whatsappNumber = phoneDigits.length === 10 ? `91${phoneDigits}` : phoneDigits;
+  const serviceModes = priest.serviceModes?.length ? priest.serviceModes : ["In Person", "Virtual"];
 
   return (
     <div className="min-h-screen alive-page bg-background">
@@ -112,6 +114,14 @@ const PriestProfile = () => {
                           <Clock className="w-4 h-4" />
                           {priest.experience} experience
                         </div>
+                      </div>
+                      <div className="mt-4 flex flex-wrap gap-2">
+                        {serviceModes.map((mode) => (
+                          <Badge key={mode} variant={mode === "Virtual" ? "gold" : "saffron"} className="flex items-center gap-1">
+                            {mode === "Virtual" ? <Video className="w-3 h-3" /> : <MapPin className="w-3 h-3" />}
+                            {mode}
+                          </Badge>
+                        ))}
                       </div>
                     </div>
                     <Button variant="hero" size="lg" onClick={() => setBookingModalOpen(true)}>
@@ -182,6 +192,15 @@ const PriestProfile = () => {
                     <div>
                       <p className="text-sm text-muted-foreground">Unique Number</p>
                       <p className="font-medium text-foreground">{priestNumber}</p>
+                    </div>
+                  </div>
+                  <div className="flex items-start gap-3">
+                    <div className="w-10 h-10 rounded-lg bg-muted flex items-center justify-center">
+                      <Video className="w-5 h-5 text-primary" />
+                    </div>
+                    <div>
+                      <p className="text-sm text-muted-foreground">Service Mode</p>
+                      <p className="font-medium text-foreground">{serviceModes.join(", ")}</p>
                     </div>
                   </div>
                   <div className="flex items-start gap-3">

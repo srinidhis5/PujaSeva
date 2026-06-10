@@ -40,12 +40,15 @@ const distanceOptions = [
   { label: "Within 10 km", value: "10" },
 ];
 
+const serviceModeOptions = ["All Modes", "In Person", "Virtual"];
+
 const SearchPriests = () => {
   const [searchQuery, setSearchQuery] = useState("");
   const [location, setLocation] = useState("");
   const [selectedRitual, setSelectedRitual] = useState("All Rituals");
   const [selectedPrice, setSelectedPrice] = useState("all");
   const [selectedDistance, setSelectedDistance] = useState("all");
+  const [selectedServiceMode, setSelectedServiceMode] = useState("All Modes");
   const [showFilters, setShowFilters] = useState(false);
   const [bookingModalOpen, setBookingModalOpen] = useState(false);
   const [selectedPriest, setSelectedPriest] = useState<Priest | null>(null);
@@ -62,6 +65,7 @@ const SearchPriests = () => {
     setSelectedRitual("All Rituals");
     setSelectedPrice("all");
     setSelectedDistance("all");
+    setSelectedServiceMode("All Modes");
   };
 
   const hasActiveFilters = 
@@ -69,7 +73,8 @@ const SearchPriests = () => {
     location || 
     selectedRitual !== "All Rituals" || 
     selectedPrice !== "all" || 
-    selectedDistance !== "all";
+    selectedDistance !== "all" ||
+    selectedServiceMode !== "All Modes";
 
   const getLowestPrice = (priceRange: string) => {
     const match = priceRange.replace(/,/g, "").match(/\d+/);
@@ -102,8 +107,11 @@ const SearchPriests = () => {
       selectedDistance === "all" ||
       distanceValue === 0 ||
       distanceValue <= Number(selectedDistance);
+    const modes = priest.serviceModes?.length ? priest.serviceModes : ["In Person", "Virtual"];
+    const matchesServiceMode =
+      selectedServiceMode === "All Modes" || modes.includes(selectedServiceMode);
 
-    return matchesQuery && matchesLocation && matchesRitual && matchesPrice && matchesDistance;
+    return matchesQuery && matchesLocation && matchesRitual && matchesPrice && matchesDistance && matchesServiceMode;
   });
 
   return (
@@ -181,6 +189,26 @@ const SearchPriests = () => {
               </div>
 
               <div className="grid md:grid-cols-2 gap-4">
+                <div className="md:col-span-2">
+                  <label className="text-sm font-medium text-foreground mb-2 block">
+                    Service Mode
+                  </label>
+                  <div className="flex flex-wrap gap-2">
+                    {serviceModeOptions.map((mode) => (
+                      <button
+                        key={mode}
+                        onClick={() => setSelectedServiceMode(mode)}
+                        className={`px-4 py-2 rounded-lg text-sm font-medium transition-all ${
+                          selectedServiceMode === mode
+                            ? "bg-primary text-primary-foreground"
+                            : "bg-muted text-muted-foreground hover:bg-muted/80"
+                        }`}
+                      >
+                        {mode}
+                      </button>
+                    ))}
+                  </div>
+                </div>
                 {/* Price Range */}
                 <div>
                   <label className="text-sm font-medium text-foreground mb-2 block">

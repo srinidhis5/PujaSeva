@@ -1,4 +1,4 @@
-import { MapPin, Clock, CheckCircle, Phone, MessageCircle, ExternalLink } from "lucide-react";
+import { MapPin, Clock, CheckCircle, Phone, MessageCircle, ExternalLink, Video } from "lucide-react";
 import { Button } from "./ui/button";
 import { Badge } from "./ui/badge";
 import { Link } from "react-router-dom";
@@ -12,6 +12,7 @@ interface PriestCardProps {
   distance: string;
   experience: string;
   specialties: string[];
+  serviceModes?: string[];
   priceRange: string;
   available: boolean;
   bio: string;
@@ -28,6 +29,7 @@ const PriestCard = ({
   distance,
   experience,
   specialties,
+  serviceModes = ["In Person", "Virtual"],
   available,
   bio,
   phone,
@@ -83,6 +85,14 @@ const PriestCard = ({
             <Clock className="w-4 h-4" />
             <span>{distance} away</span>
           </div>
+        </div>
+        <div className="mb-4 flex flex-wrap gap-2">
+          {serviceModes.map((mode) => (
+            <Badge key={mode} variant={mode === "Virtual" ? "gold" : "saffron"} className="flex items-center gap-1">
+              {mode === "Virtual" ? <Video className="w-3 h-3" /> : <MapPin className="w-3 h-3" />}
+              {mode}
+            </Badge>
+          ))}
         </div>
         <a
           href={mapUrl}

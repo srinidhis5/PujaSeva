@@ -7,29 +7,87 @@ const PORT = Number(process.env.PORT || 3001);
 const DATA_DIR = path.join(__dirname, "data");
 const DB_FILE = path.join(DATA_DIR, "db.json");
 
+const commonPujaCounts = {
+  "Ganesh Puja": 50,
+  "Satyanarayana Vritham": 65,
+  "Griha Pravesh": 25,
+  "Navagraha Puja": 40,
+};
+
+const samplePriest = {
+  id: "sample-1",
+  name: "Sankaran Vadhiyar",
+  image: "",
+  rating: 0,
+  reviews: 0,
+  location: "Mambalam, Chennai",
+  address: "15 Venkateswaran Street, West Mambalam, Chennai - 600041",
+  distance: "Nearby",
+  experience: "18 years",
+  specialties: ["Ganesh Puja", "Satyanarayana Vritham", "Griha Pravesh", "Navagraha Puja", "Havan / Homam", "Wedding Ceremony"],
+  serviceModes: ["In Person", "Virtual"],
+  pujaCounts: commonPujaCounts,
+  priceRange: "Rs. 2,000 - Rs. 15,000",
+  available: true,
+  bio: "Sankaran Vadhiyar conducts traditional Hindu pujas, vrithams, griha pravesh, navagraha puja, homams, and family ceremonies with clear guidance on samagri and procedure.",
+  languages: ["Tamil", "Sanskrit", "English"],
+  education: "Veda and Agama studies",
+  phone: "9444412345",
+  email: "sankaran.vadhiyar@pujaseva.com",
+  createdAt: new Date().toISOString(),
+};
+
+const samplePriests = [
+  samplePriest,
+  {
+    ...samplePriest,
+    id: "sample-2",
+    name: "Kumar Vadhiyar",
+    location: "Adayar, Chennai",
+    address: "26, Radhakrishnan Road, Adayar, Chennai - 600068",
+    experience: "15 years",
+    bio: "Kumar Vadhiyar serves families across Adayar and nearby areas for Ganesh Puja, Satyanarayana Vritham, griha pravesh, navagraha puja, and auspicious home functions.",
+    phone: "9444412346",
+    email: "kumar.vadhiyar@pujaseva.com",
+  },
+  {
+    ...samplePriest,
+    id: "sample-3",
+    name: "Sathya Vadhiyar",
+    location: "Tiruvanmiyur, Chennai",
+    address: "65 Tiruvallur Street, Tiruvanmiyur, Chennai - 600071",
+    experience: "16 years",
+    bio: "Sathya Vadhiyar performs daily pujas, Satyanarayana Vritham, griha pravesh, navagraha puja, and homams with attention to family customs and timing.",
+    phone: "9444412347",
+    email: "sathya.vadhiyar@pujaseva.com",
+  },
+  {
+    ...samplePriest,
+    id: "sample-4",
+    name: "Mohan Vadhiyar",
+    location: "Adambakkam, Chennai",
+    address: "No.16 Muthyal Reddy Nagar, Adambakkam, Chennai - 600088",
+    experience: "20 years",
+    bio: "Mohan Vadhiyar supports home ceremonies, homams, griha pravesh, navagraha puja, and wedding-related rituals for families in and around Adambakkam.",
+    phone: "9444412348",
+    email: "mohan.vadhiyar@pujaseva.com",
+  },
+  {
+    ...samplePriest,
+    id: "sample-5",
+    name: "Narayanan Vadhiyar",
+    location: "Velachery, Chennai",
+    address: "42, 100 Feet Road, Velachery, Chennai - 600042",
+    experience: "14 years",
+    bio: "Narayanan Vadhiyar performs Ganesh Puja, Satyanarayana Vritham, griha pravesh, navagraha puja, and homams with complete preparation guidance.",
+    phone: "9444412349",
+    email: "narayanan.vadhiyar@pujaseva.com",
+  },
+];
+
 const emptyDb = {
   users: [],
-  priests: [
-    {
-      id: "sample-1",
-      name: "Pandit Sankara Sharma",
-      image: "",
-      rating: 0,
-      reviews: 0,
-      location: "Mylapore, Chennai",
-      distance: "Nearby",
-      experience: "18 years",
-      specialties: ["Ganesh Puja", "Satyanarayan Katha", "Griha Pravesh", "Navgraha Shanti", "Havan / Homam", "Wedding Ceremony"],
-      priceRange: "Rs. 2,000 - Rs. 15,000",
-      available: true,
-      bio: "Pandit Sankara Sharma is a trained Vedic priest with experience conducting home pujas, havans, Satyanarayan Katha, Griha Pravesh, Navgraha Shanti, and traditional wedding ceremonies. He explains the meaning of each step clearly and helps families prepare the required samagri before the ceremony.",
-      languages: ["Kannada", "Hindi", "Sanskrit", "English"],
-      education: "Veda and Agama studies, Sri Sharada Peetham",
-      phone: "9444412345",
-      email: "sankara.sharma@pujaseva.com",
-      createdAt: new Date().toISOString(),
-    },
-  ],
+  priests: samplePriests,
   bookings: [],
 };
 
@@ -41,7 +99,14 @@ const ensureDb = () => {
 const readDb = () => {
   ensureDb();
   try {
-    return { ...emptyDb, ...JSON.parse(fs.readFileSync(DB_FILE, "utf8")) };
+    const db = { ...emptyDb, ...JSON.parse(fs.readFileSync(DB_FILE, "utf8")) };
+    const seen = new Set();
+    db.priests = [...samplePriests, ...(Array.isArray(db.priests) ? db.priests : [])].filter((priest) => {
+      if (seen.has(priest.id)) return false;
+      seen.add(priest.id);
+      return true;
+    });
+    return db;
   } catch {
     return { ...emptyDb };
   }
@@ -96,6 +161,7 @@ const publicPriest = (priest) => ({
   distance: priest.distance,
   experience: priest.experience,
   specialties: priest.specialties,
+  serviceModes: priest.serviceModes || ["In Person", "Virtual"],
   priceRange: priest.priceRange,
   available: priest.available,
   bio: priest.bio,
@@ -124,6 +190,7 @@ const createPriest = (data) => ({
   distance: String(data.distance || "Nearby"),
   experience: String(data.experience || data.yearsOfExperience || "Experience pending"),
   specialties: normalizeArray(data.specialties || data.services, ["General Puja"]),
+  serviceModes: normalizeArray(data.serviceModes || data.serviceMode || data.modes, ["In Person", "Virtual"]),
   priceRange: String(data.priceRange || data.pricing || "Pricing on request"),
   available: data.available === undefined ? true : Boolean(data.available),
   bio: String(data.bio || "Profile details are being reviewed."),
@@ -167,7 +234,7 @@ const route = async (req, res) => {
 
     if (req.method === "GET" && pathname.startsWith("/priests/")) {
       const priestId = decodeURIComponent(pathname.split("/")[2] || "");
-      const priest = db.priests.find((item) => item.id === priestId);
+      const priest = db.priests.find((item) => item.id === priestId) || samplePriests.find((item) => item.id === priestId);
       if (!priest) return send(res, 404, { message: "Priest not found" });
       return send(res, 200, { priest: publicPriest(priest) });
     }
@@ -200,7 +267,7 @@ const route = async (req, res) => {
 
     if (req.method === "POST" && pathname === "/bookings") {
       const body = await parseBody(req);
-      const priest = db.priests.find((item) => item.id === body.priestId);
+      const priest = db.priests.find((item) => item.id === body.priestId) || samplePriests.find((item) => item.id === body.priestId);
       if (!priest) return send(res, 404, { message: "Priest not found." });
       if (!body.ritualId || !body.ritualName || !body.date || !body.time || !body.address) {
         return send(res, 400, { message: "Ritual, date, time, and address are required." });

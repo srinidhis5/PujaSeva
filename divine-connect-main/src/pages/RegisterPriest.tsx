@@ -31,6 +31,7 @@ const eventOptions = [
   "Ganapathy Puja",
   "Navagraha Puja",
 ];
+const serviceModeOptions = ["In Person", "Virtual"];
 
 const steps = ["Role", "Details", "Location", "Profile", "Review"];
 
@@ -46,6 +47,7 @@ const RegisterPriest = () => {
   const [pincode, setPincode] = useState("");
   const [profile, setProfile] = useState("");
   const [events, setEvents] = useState<string[]>([]);
+  const [serviceModes, setServiceModes] = useState<string[]>(["In Person", "Virtual"]);
   const [image, setImage] = useState("");
   const navigate = useNavigate();
   const { registerPriest } = useAuth();
@@ -74,6 +76,15 @@ const RegisterPriest = () => {
     );
   };
 
+  const handleServiceModeChange = (mode: string) => {
+    setServiceModes((current) => {
+      const next = current.includes(mode)
+        ? current.filter((item) => item !== mode)
+        : [...current, mode];
+      return next.length ? next : current;
+    });
+  };
+
   const handleImageUpload = (file?: File) => {
     if (!file) return;
     if (!file.type.startsWith("image/")) {
@@ -94,7 +105,7 @@ const RegisterPriest = () => {
     if (role === "customer") return true;
     if (step === 1) return Boolean(name.trim() && phone.trim().length >= 6 && experience);
     if (step === 2) return Boolean(area && city && pincode);
-    if (step === 3) return Boolean(profile.trim() && profileWords <= 500 && events.length > 0);
+    if (step === 3) return Boolean(profile.trim() && profileWords <= 500 && events.length > 0 && serviceModes.length > 0);
     return true;
   };
 
@@ -124,6 +135,7 @@ const RegisterPriest = () => {
         pincode,
         experience,
         specialties: events.includes("All") ? eventOptions.filter((item) => item !== "All").join(", ") : events.join(", "),
+        serviceModes: serviceModes.join(", "),
         languages: "Tamil, Sanskrit, English",
         education: "Traditional Vedic training",
         priceRange: "Pricing on request",
@@ -297,6 +309,23 @@ const RegisterPriest = () => {
                   ))}
                 </div>
               </div>
+              <div>
+                <label className="text-sm font-medium">Available For</label>
+                <div className="mt-3 grid gap-3 sm:grid-cols-2">
+                  {serviceModeOptions.map((mode) => (
+                    <button
+                      type="button"
+                      key={mode}
+                      onClick={() => handleServiceModeChange(mode)}
+                      className={`rounded-xl border-2 p-3 text-left text-sm font-semibold transition-all ${
+                        serviceModes.includes(mode) ? "border-primary bg-primary/5 text-saffron" : "border-border bg-background/70 text-foreground"
+                      }`}
+                    >
+                      {mode}
+                    </button>
+                  ))}
+                </div>
+              </div>
             </div>
           )}
 
@@ -308,6 +337,7 @@ const RegisterPriest = () => {
               <ReviewRow label="Location" value={location} onEdit={() => setStep(2)} />
               <ReviewRow label="Profile" value={`${profileWords} words entered`} onEdit={() => setStep(3)} />
               <ReviewRow label="Event Experience" value={events.join(", ")} onEdit={() => setStep(3)} />
+              <ReviewRow label="Available For" value={serviceModes.join(", ")} onEdit={() => setStep(3)} />
             </div>
           )}
 

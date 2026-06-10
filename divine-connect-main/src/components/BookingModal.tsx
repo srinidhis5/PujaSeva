@@ -14,6 +14,7 @@ interface BookingModalProps {
     name: string;
     image: string;
     priceRange: string;
+    serviceModes?: string[];
   } | null;
 }
 
@@ -30,6 +31,8 @@ const rituals = [
   { id: "havan", name: "Havan / Homam", price: "4,000" },
   { id: "wedding", name: "Wedding Ceremony", price: "15,000" },
 ];
+
+const modeOptions = ["Physical", "Virtual", "Both"];
 
 const bookingSteps = [
   { number: 1, label: "Ritual" },
@@ -48,6 +51,7 @@ const BookingModal = ({ isOpen, onClose, priest }: BookingModalProps) => {
   const [selectedDate, setSelectedDate] = useState("");
   const [selectedTime, setSelectedTime] = useState("");
   const [selectedRitual, setSelectedRitual] = useState("");
+  const [serviceMode, setServiceMode] = useState("");
   const [address, setAddress] = useState("");
   const [paymentGateway, setPaymentGateway] = useState("");
   const [paymentMethod, setPaymentMethod] = useState("");
@@ -71,6 +75,7 @@ const BookingModal = ({ isOpen, onClose, priest }: BookingModalProps) => {
     setSelectedDate("");
     setSelectedTime("");
     setSelectedRitual("");
+    setServiceMode("");
     setAddress("");
     setPaymentGateway("");
     setPaymentMethod("");
@@ -90,7 +95,7 @@ const BookingModal = ({ isOpen, onClose, priest }: BookingModalProps) => {
         price: selectedRitualDetails.price,
         date: selectedDate,
         time: selectedTime,
-        address,
+        address: `${serviceMode}: ${address}`,
       });
       setConfirmedBooking({
         ...booking,
@@ -157,6 +162,22 @@ const BookingModal = ({ isOpen, onClose, priest }: BookingModalProps) => {
 
         {step === 1 && (
           <div className="space-y-4">
+            <div>
+              <h3 className="mb-3 font-medium">Mode</h3>
+              <div className="grid grid-cols-3 gap-3">
+                {modeOptions.map((mode) => (
+                  <button
+                    key={mode}
+                    onClick={() => setServiceMode(mode)}
+                    className={`rounded-xl border-2 p-3 text-sm font-semibold transition-all ${
+                      serviceMode === mode ? "border-primary bg-primary/5 text-saffron" : "border-border hover:border-primary/50"
+                    }`}
+                  >
+                    {mode}
+                  </button>
+                ))}
+              </div>
+            </div>
             <h3 className="font-medium">Select Puja Type</h3>
             <div className="grid gap-3">
               {rituals.map((ritual) => (
@@ -226,15 +247,21 @@ const BookingModal = ({ isOpen, onClose, priest }: BookingModalProps) => {
           <div className="space-y-4">
             <h3 className="font-medium flex items-center gap-2">
               <MapPin className="w-5 h-5 text-primary" />
-              Function Location
+              {serviceMode === "Virtual" ? "Virtual Puja Details" : serviceMode === "Both" ? "Function Location and Virtual Details" : "Function Location"}
             </h3>
             <textarea
               value={address}
               onChange={(e) => setAddress(e.target.value)}
-              placeholder="Enter complete function address. Example: street, area, Chennai, pincode"
+              placeholder={
+                serviceMode === "Virtual"
+                  ? "Enter meeting link, WhatsApp number, or online puja contact detail"
+                  : serviceMode === "Both"
+                    ? "Enter function address plus virtual meeting/contact details"
+                  : "Enter complete function address. Example: street, area, Chennai, pincode"
+              }
               className="w-full p-3 rounded-xl border-2 border-border focus:border-primary outline-none transition-colors min-h-[100px] resize-none"
             />
-            {address.trim() && (
+            {serviceMode !== "Virtual" && address.trim() && (
               <a
                 href={mapUrl}
                 target="_blank"
@@ -251,6 +278,7 @@ const BookingModal = ({ isOpen, onClose, priest }: BookingModalProps) => {
               date={selectedDate}
               time={selectedTime}
               address={address}
+              serviceMode={serviceMode || "-"}
               price={selectedRitualDetails?.price}
             />
           </div>
@@ -341,6 +369,7 @@ const BookingModal = ({ isOpen, onClose, priest }: BookingModalProps) => {
               className="flex-1"
               disabled={
                 (step === 1 && !selectedRitual) ||
+                (step === 1 && !serviceMode) ||
                 (step === 2 && !selectedDate) ||
                 (step === 3 && !selectedTime)
               }
@@ -353,7 +382,7 @@ const BookingModal = ({ isOpen, onClose, priest }: BookingModalProps) => {
               variant="hero"
               onClick={handleConfirmBooking}
               className="flex-1"
-              disabled={!address.trim() || isSubmitting}
+              disabled={!serviceMode || !address.trim() || isSubmitting}
             >
               {isSubmitting ? "Saving..." : "Confirm Booking"}
             </Button>
@@ -402,6 +431,7 @@ const BookingSummary = ({
   date,
   time,
   address,
+  serviceMode,
   price,
 }: {
   priestName: string;
@@ -409,6 +439,7 @@ const BookingSummary = ({
   date: string;
   time: string;
   address: string;
+  serviceMode: string;
   price?: string;
 }) => (
   <div className="bg-muted rounded-xl p-4 space-y-3">
@@ -418,7 +449,8 @@ const BookingSummary = ({
       <SummaryRow label="Puja" value={ritualName || "-"} />
       <SummaryRow label="Date" value={date} />
       <SummaryRow label="Time" value={time} />
-      <SummaryRow label="Function Location" value={address || "-"} />
+      <SummaryRow label="Service Mode" value={serviceMode} />
+      <SummaryRow label={serviceMode === "Virtual" ? "Virtual Details" : "Function Location"} value={address || "-"} />
       <div className="border-t border-border pt-2 flex justify-between">
         <span className="font-medium">Total</span>
         <span className="font-bold text-primary flex items-center gap-1">

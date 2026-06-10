@@ -12,6 +12,7 @@ const samplePriest = {
   distance: "Nearby",
   experience: "18 years",
   specialties: ["Ganesh Puja", "Satyanarayana Vritham", "Griha Pravesh", "Navagraha Puja", "Havan / Homam", "Wedding Ceremony"],
+  serviceModes: ["In Person", "Virtual"],
   pujaCounts: {
     "Ganesh Puja": 50,
     "Satyanarayana Vritham": 65,
@@ -100,6 +101,7 @@ const publicPriest = (priest) => ({
   distance: priest.distance,
   experience: priest.experience,
   specialties: priest.specialties,
+  serviceModes: priest.serviceModes || ["In Person", "Virtual"],
   pujaCounts: priest.pujaCounts,
   priceRange: priest.priceRange,
   available: priest.available,
@@ -146,6 +148,7 @@ const createPriest = (data) => ({
   distance: String(data.distance || "Nearby"),
   experience: String(data.experience || data.yearsOfExperience || "Experience pending"),
   specialties: normalizeArray(data.specialties || data.services, ["General Puja"]),
+  serviceModes: normalizeArray(data.serviceModes || data.serviceMode || data.modes, ["In Person", "Virtual"]),
   pujaCounts: data.pujaCounts && typeof data.pujaCounts === "object" ? data.pujaCounts : undefined,
   priceRange: String(data.priceRange || data.pricing || "Pricing on request"),
   available: data.available === undefined ? true : Boolean(data.available),

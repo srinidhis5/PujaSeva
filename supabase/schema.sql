@@ -9,6 +9,7 @@ create table if not exists public.priests (
   distance text default 'Nearby',
   experience text not null,
   specialties text[] not null default '{}',
+  "serviceModes" text[] not null default '{"In Person","Virtual"}',
   "pujaCounts" jsonb default '{}'::jsonb,
   "priceRange" text default 'Pricing on request',
   available boolean default true,
@@ -21,6 +22,7 @@ create table if not exists public.priests (
 );
 
 alter table public.priests add column if not exists address text default '';
+alter table public.priests add column if not exists "serviceModes" text[] not null default '{"In Person","Virtual"}';
 alter table public.priests add column if not exists "pujaCounts" jsonb default '{}'::jsonb;
 
 create table if not exists public.app_users (

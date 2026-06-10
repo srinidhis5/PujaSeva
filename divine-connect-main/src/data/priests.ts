@@ -17,6 +17,8 @@ const commonPujaCounts = {
   "Navagraha Puja": 40,
 };
 
+const commonServiceModes = ["In Person", "Virtual"];
+
 export const samplePriests: Priest[] = [
   {
     id: "sample-1",
@@ -29,6 +31,7 @@ export const samplePriests: Priest[] = [
     distance: "Nearby",
     experience: "18 years",
     specialties: commonSpecialties,
+    serviceModes: commonServiceModes,
     pujaCounts: commonPujaCounts,
     priceRange: "Rs. 2,500 - Rs. 15,000",
     available: true,
@@ -50,6 +53,7 @@ export const samplePriests: Priest[] = [
     distance: "Nearby",
     experience: "15 years",
     specialties: commonSpecialties,
+    serviceModes: commonServiceModes,
     pujaCounts: commonPujaCounts,
     priceRange: "Rs. 2,500 - Rs. 15,000",
     available: true,
@@ -71,6 +75,7 @@ export const samplePriests: Priest[] = [
     distance: "Nearby",
     experience: "16 years",
     specialties: commonSpecialties,
+    serviceModes: commonServiceModes,
     pujaCounts: commonPujaCounts,
     priceRange: "Rs. 2,500 - Rs. 15,000",
     available: true,
@@ -92,6 +97,7 @@ export const samplePriests: Priest[] = [
     distance: "Nearby",
     experience: "20 years",
     specialties: commonSpecialties,
+    serviceModes: commonServiceModes,
     pujaCounts: commonPujaCounts,
     priceRange: "Rs. 2,500 - Rs. 15,000",
     available: true,
@@ -113,6 +119,7 @@ export const samplePriests: Priest[] = [
     distance: "Nearby",
     experience: "14 years",
     specialties: commonSpecialties,
+    serviceModes: commonServiceModes,
     pujaCounts: commonPujaCounts,
     priceRange: "Rs. 2,500 - Rs. 15,000",
     available: true,

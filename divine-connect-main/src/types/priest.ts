@@ -9,6 +9,7 @@ export type Priest = {
   distance: string;
   experience: string;
   specialties: string[];
+  serviceModes?: string[];
   pujaCounts?: Record<string, number>;
   priceRange: string;
   available: boolean;

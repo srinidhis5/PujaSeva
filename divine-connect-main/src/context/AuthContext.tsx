@@ -25,6 +25,7 @@ type AuthContextType = {
     pincode?: string;
     experience?: string;
     specialties?: string;
+    serviceModes?: string;
     languages?: string;
     education?: string;
     priceRange?: string;
@@ -136,6 +137,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     pincode?: string;
     experience?: string;
     specialties?: string;
+    serviceModes?: string;
     languages?: string;
     education?: string;
     priceRange?: string;
@@ -159,6 +161,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         distance: "Nearby",
         experience: data.experience || "Experience pending",
         specialties: toList(data.specialties, "General Puja"),
+        serviceModes: toList(data.serviceModes, "In Person, Virtual"),
         priceRange: data.priceRange || "Pricing on request",
         available: true,
         bio: data.bio || "Profile details are being reviewed.",
