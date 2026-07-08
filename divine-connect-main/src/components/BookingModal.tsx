@@ -5,6 +5,7 @@ import { Calendar, Clock, MapPin, CheckCircle, IndianRupee, CreditCard, WalletCa
 import { Badge } from "./ui/badge";
 import { toast } from "@/hooks/use-toast";
 import { createBooking, type Booking } from "@/lib/bookings";
+import { useAuth } from "@/context/AuthContext";
 
 interface BookingModalProps {
   isOpen: boolean;
@@ -53,6 +54,9 @@ const BookingModal = ({ isOpen, onClose, priest }: BookingModalProps) => {
   const [selectedRitual, setSelectedRitual] = useState("");
   const [serviceMode, setServiceMode] = useState("");
   const [address, setAddress] = useState("");
+  const { user } = useAuth();
+  const [customerName, setCustomerName] = useState(user?.name || "");
+  const [customerPhone, setCustomerPhone] = useState(user?.phone || "");
   const [paymentGateway, setPaymentGateway] = useState("");
   const [paymentMethod, setPaymentMethod] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -77,6 +81,8 @@ const BookingModal = ({ isOpen, onClose, priest }: BookingModalProps) => {
     setSelectedRitual("");
     setServiceMode("");
     setAddress("");
+    setCustomerName(user?.name || "");
+    setCustomerPhone(user?.phone || "");
     setPaymentGateway("");
     setPaymentMethod("");
     setConfirmedBooking(null);
@@ -96,6 +102,8 @@ const BookingModal = ({ isOpen, onClose, priest }: BookingModalProps) => {
         date: selectedDate,
         time: selectedTime,
         address: `${serviceMode}: ${address}`,
+        customerName,
+        customerPhone,
       });
       setConfirmedBooking({
         ...booking,
@@ -261,6 +269,20 @@ const BookingModal = ({ isOpen, onClose, priest }: BookingModalProps) => {
               }
               className="w-full p-3 rounded-xl border-2 border-border focus:border-primary outline-none transition-colors min-h-[100px] resize-none"
             />
+            <div className="grid gap-3 sm:grid-cols-2">
+              <input
+                value={customerName}
+                onChange={(e) => setCustomerName(e.target.value)}
+                placeholder="Your name"
+                className="w-full rounded-xl border-2 border-border p-3 outline-none transition-colors focus:border-primary"
+              />
+              <input
+                value={customerPhone}
+                onChange={(e) => setCustomerPhone(e.target.value)}
+                placeholder="Your mobile number"
+                className="w-full rounded-xl border-2 border-border p-3 outline-none transition-colors focus:border-primary"
+              />
+            </div>
             {serviceMode !== "Virtual" && address.trim() && (
               <a
                 href={mapUrl}
@@ -382,7 +404,7 @@ const BookingModal = ({ isOpen, onClose, priest }: BookingModalProps) => {
               variant="hero"
               onClick={handleConfirmBooking}
               className="flex-1"
-              disabled={!serviceMode || !address.trim() || isSubmitting}
+              disabled={!serviceMode || !address.trim() || !customerName.trim() || customerPhone.trim().length < 6 || isSubmitting}
             >
               {isSubmitting ? "Saving..." : "Confirm Booking"}
             </Button>

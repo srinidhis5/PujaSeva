@@ -12,6 +12,7 @@ import RitualDetails from "./pages/RitualDetails";
 import NotFound from "./pages/NotFound";
 import Login from "./pages/Login";
 import RegisterPriest from "./pages/RegisterPriest";
+import MyProfile from "./pages/MyProfile";
 import PrivacyPolicy from "./pages/PrivacyPolicy";
 import TermsOfService from "./pages/TermsOfService";
 
@@ -49,6 +50,7 @@ const App = () => (
             <Route path="/search" element={<SearchPriests />} />
             <Route path="/login" element={<Login />} />
             <Route path="/register-priest" element={<RegisterPriest />} />
+            <Route path="/my-profile" element={<MyProfile />} />
             <Route path="/priest/:id" element={<PriestProfile />} />
             <Route path="/rituals" element={<Rituals />} />
             <Route path="/rituals/:id" element={<RitualDetails />} />

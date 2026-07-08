@@ -8,6 +8,8 @@ export type BookingPayload = {
   date: string;
   time: string;
   address: string;
+  customerName?: string;
+  customerPhone?: string;
 };
 
 export type Booking = BookingPayload & {

@@ -8,6 +8,7 @@ import { useMemo, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { toast } from "@/hooks/use-toast";
 import { useAuth } from "@/context/AuthContext";
+import { useQueryClient } from "@tanstack/react-query";
 import { CheckCircle, ChevronLeft, ChevronRight, MapPin, User, Users } from "lucide-react";
 
 const chennaiAreas = [
@@ -51,6 +52,7 @@ const RegisterPriest = () => {
   const [image, setImage] = useState("");
   const navigate = useNavigate();
   const { registerPriest } = useAuth();
+  const queryClient = useQueryClient();
 
   const selectedArea = useMemo(() => chennaiAreas.find((item) => item.area === area), [area]);
   const profileWords = profile.trim() ? profile.trim().split(/\s+/).length : 0;
@@ -142,6 +144,7 @@ const RegisterPriest = () => {
         image,
         bio: profile,
       });
+      queryClient.invalidateQueries({ queryKey: ["priests"] });
       toast({ title: "Registration successful", description: "Your Vadhiyar profile is created and can still be edited later." });
       navigate("/search");
     } catch (err: any) {

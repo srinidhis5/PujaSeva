@@ -1,4 +1,6 @@
 import priest1 from "@/assets/priest-1.jpg";
+import priest2 from "@/assets/priest-2.jpg";
+import priest3 from "@/assets/priest-3.jpg";
 import type { Priest } from "@/types/priest";
 
 const commonSpecialties = [
@@ -45,7 +47,7 @@ export const samplePriests: Priest[] = [
   {
     id: "sample-2",
     name: "Kumar Vadhiyar",
-    image: priest1,
+    image: priest2,
     rating: 0,
     reviews: 0,
     location: "Adayar, Chennai",
@@ -67,7 +69,7 @@ export const samplePriests: Priest[] = [
   {
     id: "sample-3",
     name: "Sathya Vadhiyar",
-    image: priest1,
+    image: priest3,
     rating: 0,
     reviews: 0,
     location: "Tiruvanmiyur, Chennai",
@@ -89,7 +91,7 @@ export const samplePriests: Priest[] = [
   {
     id: "sample-4",
     name: "Mohan Vadhiyar",
-    image: priest1,
+    image: priest2,
     rating: 0,
     reviews: 0,
     location: "Adambakkam, Chennai",
@@ -111,7 +113,7 @@ export const samplePriests: Priest[] = [
   {
     id: "sample-5",
     name: "Narayanan Vadhiyar",
-    image: priest1,
+    image: priest3,
     rating: 0,
     reviews: 0,
     location: "Velachery, Chennai",

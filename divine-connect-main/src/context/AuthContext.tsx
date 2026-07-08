@@ -7,6 +7,7 @@ type User = {
   email?: string;
   phone?: string;
   role?: "priest" | "user";
+  priestId?: string;
 };
 
 type AuthContextType = {
@@ -32,6 +33,7 @@ type AuthContextType = {
     image?: string;
   }) => Promise<User>;
   authFetch: (input: RequestInfo, init?: RequestInit) => Promise<Response>;
+  refreshMe: () => Promise<{ user: User; priest?: Record<string, unknown> | null } | null>;
 };
 
 const AuthContext = React.createContext<AuthContextType | undefined>(undefined);
@@ -102,7 +104,14 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       const data = await res.json();
       const serverUser = data.user || data;
       const serverToken = data.token || data.accessToken || null;
-      const u: User = { id: serverUser?.id || Date.now().toString(), name: serverUser?.name || email.split("@")[0], email, role: serverUser?.role || "user" };
+      const u: User = {
+        id: serverUser?.id || Date.now().toString(),
+        name: serverUser?.name || email.split("@")[0],
+        email,
+        phone: serverUser?.phone,
+        role: serverUser?.role || "user",
+        priestId: serverUser?.priestId,
+      };
       persist(u, serverToken);
       return u;
     }
@@ -114,7 +123,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
           reject(new Error("Invalid credentials"));
           return;
         }
-        const u: User = { id: Date.now().toString(), name: email.split("@")[0], email, role: "user" };
+      const u: User = { id: Date.now().toString(), name: email.split("@")[0], email, role: "user" };
         persist(u);
         resolve(u);
       }, 400);
@@ -172,7 +181,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       };
       const existing = JSON.parse(localStorage.getItem("pujaseva_local_priests") || "[]");
       localStorage.setItem("pujaseva_local_priests", JSON.stringify([localPriest, ...existing]));
-      const u: User = { id: `user_${Date.now()}`, name: data.name, phone: data.phone, email: data.email, role: "priest" };
+      const u: User = { id: `user_${Date.now()}`, name: data.name, phone: data.phone, email: data.email, role: "priest", priestId };
       persist(u);
       return u;
     };
@@ -192,7 +201,25 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       const resp = await res.json();
       const serverUser = resp.user || resp;
       const serverToken = resp.token || resp.accessToken || null;
-      const u: User = { id: serverUser?.id || Date.now().toString(), name: serverUser?.name || data.name, phone: serverUser?.phone || data.phone, role: serverUser?.role || "priest" };
+      if (resp.priest) {
+        try {
+          const existing = JSON.parse(localStorage.getItem("pujaseva_local_priests") || "[]") as Array<Record<string, unknown>>;
+          localStorage.setItem(
+            "pujaseva_local_priests",
+            JSON.stringify([resp.priest, ...existing.filter((item) => item?.id !== resp.priest.id)]),
+          );
+        } catch {
+          localStorage.setItem("pujaseva_local_priests", JSON.stringify([resp.priest]));
+        }
+      }
+      const u: User = {
+        id: serverUser?.id || Date.now().toString(),
+        name: serverUser?.name || data.name,
+        email: serverUser?.email || data.email,
+        phone: serverUser?.phone || data.phone,
+        role: serverUser?.role || "priest",
+        priestId: serverUser?.priestId || resp.priest?.id,
+      };
       persist(u, serverToken);
       return u;
     }
@@ -208,7 +235,29 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     });
   };
 
-  return <AuthContext.Provider value={{ user, token, login, logout, registerPriest, authFetch }}>{children}</AuthContext.Provider>;
+  const refreshMe = async () => {
+    const base = import.meta.env.VITE_API_URL as string | undefined;
+    if (!base || !token) return null;
+    const res = await authFetch("/me");
+    if (!res.ok) return null;
+    const data = await res.json();
+    if (data.user) {
+      persist(
+        {
+          id: data.user.id,
+          name: data.user.name,
+          email: data.user.email,
+          phone: data.user.phone,
+          role: data.user.role || "user",
+          priestId: data.user.priestId,
+        },
+        token,
+      );
+    }
+    return data;
+  };
+
+  return <AuthContext.Provider value={{ user, token, login, logout, registerPriest, authFetch, refreshMe }}>{children}</AuthContext.Provider>;
 };
 
 export function useAuth() {

@@ -172,10 +172,10 @@
     position: relative;
     isolation: isolate;
     background:
-      radial-gradient(circle at 16% 8%, rgba(255, 255, 255, 0.82), transparent 18rem),
-      radial-gradient(circle at 84% 10%, rgba(251, 146, 60, 0.18), transparent 22rem),
-      linear-gradient(180deg, #fff7ed 0%, #ffedd5 48%, #fed7aa 100%) !important;
-    color: #2f1608 !important;
+      radial-gradient(circle at 16% 8%, rgba(255, 255, 255, 0.88), transparent 18rem),
+      radial-gradient(circle at 84% 10%, rgba(217, 119, 6, 0.12), transparent 22rem),
+      linear-gradient(180deg, #fffaf3 0%, #f6efe3 52%, #efe1cc 100%) !important;
+    color: #21160f !important;
   }
 
   .home-page::before,
@@ -211,19 +211,19 @@
     overflow: hidden;
     background:
       radial-gradient(circle at 12% 10%, rgba(255, 255, 255, 0.75), transparent 18rem),
-      radial-gradient(circle at 82% 16%, rgba(249, 115, 22, 0.2), transparent 20rem),
-      linear-gradient(135deg, #fff7ed 0%, #ffedd5 55%, #fdba74 100%) !important;
-    color: #2f1608 !important;
+      radial-gradient(circle at 82% 16%, rgba(14, 116, 144, 0.12), transparent 20rem),
+      linear-gradient(135deg, #fffaf3 0%, #f6efe3 55%, #f3d7ad 100%) !important;
+    color: #21160f !important;
   }
 
   .home-section-cream {
     position: relative;
     overflow: hidden;
     background:
-      radial-gradient(circle at 18% 12%, rgba(251, 146, 60, 0.16), transparent 19rem),
-      radial-gradient(circle at 86% 20%, rgba(245, 158, 11, 0.2), transparent 20rem),
-      linear-gradient(135deg, #fffaf0 0%, #fff7ed 44%, #ffedd5 100%) !important;
-    color: #2f1608 !important;
+      radial-gradient(circle at 18% 12%, rgba(217, 119, 6, 0.12), transparent 19rem),
+      radial-gradient(circle at 86% 20%, rgba(15, 118, 110, 0.1), transparent 20rem),
+      linear-gradient(135deg, #fffdf7 0%, #fff8ed 44%, #f4ead9 100%) !important;
+    color: #21160f !important;
   }
 
   .home-section-saffron::before,
@@ -446,19 +446,19 @@
   }
 
   .home-force-card {
-    background: rgba(255, 251, 235, 0.97) !important;
-    color: #2f1608 !important;
-    border-color: rgba(234, 88, 12, 0.24) !important;
-    box-shadow: 0 18px 42px -24px rgba(124, 45, 18, 0.36) !important;
+    background: rgba(255, 253, 247, 0.98) !important;
+    color: #21160f !important;
+    border-color: rgba(180, 83, 9, 0.22) !important;
+    box-shadow: 0 18px 42px -24px rgba(45, 33, 23, 0.28) !important;
     backdrop-filter: blur(10px);
   }
 
   .home-force-muted {
-    color: #7c4a22 !important;
+    color: #5f4631 !important;
   }
 
   .home-force-title {
-    color: #2f1608 !important;
+    color: #21160f !important;
     text-shadow: none;
   }
 
@@ -470,18 +470,18 @@
 
   .site-saffron-header {
     background:
-      radial-gradient(circle at 32% 0%, rgba(255, 237, 213, 0.5), transparent 13rem),
-      linear-gradient(90deg, #7c2d12 0%, #c2410c 42%, #f97316 100%) !important;
-    color: #fff7df !important;
-    border-color: rgba(255, 237, 213, 0.36) !important;
-    box-shadow: 0 10px 34px -24px rgba(67, 20, 7, 0.75) !important;
+      radial-gradient(circle at 26% 0%, rgba(245, 158, 11, 0.24), transparent 13rem),
+      linear-gradient(90deg, #2a1810 0%, #4f2412 54%, #8a3b13 100%) !important;
+    color: #fffaf0 !important;
+    border-color: rgba(245, 158, 11, 0.28) !important;
+    box-shadow: 0 10px 34px -24px rgba(33, 22, 15, 0.8) !important;
   }
 
   .home-section-saffron .bg-card,
   .home-section-cream .bg-card,
   .home-section-neon .bg-card {
     background-color: rgba(255, 250, 236, 0.96) !important;
-    color: #2f1608 !important;
+    color: #21160f !important;
   }
 
   .home-section-saffron .bg-muted,
@@ -491,18 +491,21 @@
   .home-section-cream .bg-muted\/50,
   .home-section-neon .bg-muted\/50 {
     background-color: rgba(255, 224, 139, 0.42) !important;
+    color: #21160f !important;
   }
 
   .home-section-saffron .text-foreground,
   .home-section-cream .text-foreground,
-  .home-section-neon .text-foreground {
-    color: #2f1608 !important;
+  .home-section-neon .text-foreground,
+  .home-page .text-foreground {
+    color: #21160f !important;
   }
 
   .home-section-saffron .text-muted-foreground,
   .home-section-cream .text-muted-foreground,
-  .home-section-neon .text-muted-foreground {
-    color: #7c4a22 !important;
+  .home-section-neon .text-muted-foreground,
+  .home-page .text-muted-foreground {
+    color: #5f4631 !important;
   }
 }
 

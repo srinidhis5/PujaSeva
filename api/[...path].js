@@ -112,6 +112,60 @@ const publicPriest = (priest) => ({
   email: priest.email,
 });
 
+const priestColumns = [
+  "id",
+  "name",
+  "image",
+  "rating",
+  "reviews",
+  "location",
+  "address",
+  "distance",
+  "experience",
+  "specialties",
+  "serviceModes",
+  "pujaCounts",
+  "priceRange",
+  "available",
+  "bio",
+  "languages",
+  "education",
+  "phone",
+  "email",
+  "createdAt",
+];
+
+const userColumns = ["id", "name", "email", "phone", "role", "priestId", "createdAt"];
+const bookingColumns = [
+  "id",
+  "priestId",
+  "priestName",
+  "ritualId",
+  "ritualName",
+  "price",
+  "date",
+  "time",
+  "address",
+  "customerName",
+  "customerPhone",
+  "status",
+  "createdAt",
+];
+
+const pickColumns = (row, columns) =>
+  Object.fromEntries(columns.filter((key) => row[key] !== undefined).map((key) => [key, row[key]]));
+
+const userIdFromAuth = (req) => {
+  const value = String(req.headers.authorization || "");
+  const token = value.startsWith("Bearer ") ? value.slice(7) : "";
+  if (!token) return "";
+  try {
+    return Buffer.from(token, "base64url").toString("utf8").split(":")[0] || "";
+  } catch {
+    return "";
+  }
+};
+
 const normalizeArray = (value, fallback) => {
   if (Array.isArray(value)) return value.map(String).filter(Boolean);
   if (typeof value === "string") {
@@ -205,9 +259,16 @@ const getSupabaseStore = async () => {
       },
       body: JSON.stringify(samplePriests),
     });
-  } catch {
+  } catch (error) {
+    if (error?.message === "fetch failed") return null;
     // Older Supabase tables may not yet include the latest launch-profile columns.
     // The API still serves samplePriests below so the frontend and bookings work.
+  }
+
+  try {
+    await supabaseRequest("priests?select=id&limit=1");
+  } catch (error) {
+    if (error?.message === "fetch failed") return null;
   }
 
   return {
@@ -231,23 +292,34 @@ const getSupabaseStore = async () => {
     async insertPriest(priest) {
       await supabaseRequest("priests", {
         method: "POST",
-        body: JSON.stringify(priest),
+        body: JSON.stringify(pickColumns(priest, priestColumns)),
       });
+    },
+    async updatePriest(priestId, updates) {
+      const rows = await supabaseRequest(`priests?id=eq.${encodeURIComponent(priestId)}`, {
+        method: "PATCH",
+        body: JSON.stringify(pickColumns(updates, priestColumns.filter((key) => key !== "id" && key !== "createdAt"))),
+      });
+      return rows[0];
     },
     async userByEmail(email) {
       const rows = await supabaseRequest(`app_users?email=eq.${encodeURIComponent(email)}&select=*&limit=1`);
       return rows[0];
     },
+    async userById(userId) {
+      const rows = await supabaseRequest(`app_users?id=eq.${encodeURIComponent(userId)}&select=*&limit=1`);
+      return rows[0];
+    },
     async insertUser(user) {
       await supabaseRequest("app_users", {
         method: "POST",
-        body: JSON.stringify(user),
+        body: JSON.stringify(pickColumns(user, userColumns)),
       });
     },
     async insertBooking(booking) {
       await supabaseRequest("bookings", {
         method: "POST",
-        body: JSON.stringify(booking),
+        body: JSON.stringify(pickColumns(booking, bookingColumns)),
       });
     },
     async bookings() {
@@ -274,8 +346,17 @@ const getStore = async () => {
       async insertPriest(priest) {
         memoryDb.priests.unshift(priest);
       },
+      async updatePriest(priestId, updates) {
+        const index = memoryDb.priests.findIndex((item) => item.id === priestId);
+        if (index === -1) return null;
+        memoryDb.priests[index] = { ...memoryDb.priests[index], ...updates };
+        return memoryDb.priests[index];
+      },
       async userByEmail(email) {
         return memoryDb.users.find((item) => item.email === email);
+      },
+      async userById(userId) {
+        return memoryDb.users.find((item) => item.id === userId);
       },
       async insertUser(user) {
         memoryDb.users.push(user);
@@ -309,8 +390,15 @@ const getStore = async () => {
     async insertPriest(priest) {
       await priests.insertOne(priest);
     },
+    async updatePriest(priestId, updates) {
+      await priests.updateOne({ id: priestId }, { $set: updates });
+      return priests.findOne({ id: priestId }, { projection: { _id: 0 } });
+    },
     async userByEmail(email) {
       return users.findOne({ email }, { projection: { _id: 0 } });
+    },
+    async userById(userId) {
+      return users.findOne({ id: userId }, { projection: { _id: 0 } });
     },
     async insertUser(user) {
       await users.insertOne(user);
@@ -357,6 +445,15 @@ module.exports = async (req, res) => {
       return res.status(200).json({ user, token: tokenFor(user.id) });
     }
 
+    if (req.method === "GET" && pathname === "/me") {
+      const userId = userIdFromAuth(req);
+      if (!userId) return res.status(401).json({ message: "Login required." });
+      const user = await store.userById(userId);
+      if (!user) return res.status(404).json({ message: "User not found." });
+      const priest = user.role === "priest" && user.priestId ? await store.priestById(user.priestId) : null;
+      return res.status(200).json({ user, priest: priest ? publicPriest(priest) : null });
+    }
+
     if (req.method === "GET" && pathname === "/priests") {
       const priests = await store.priests();
       return res.status(200).json({ priests: priests.map(publicPriest) });
@@ -367,6 +464,25 @@ module.exports = async (req, res) => {
       const priest = await store.priestById(priestId);
       if (!priest) return res.status(404).json({ message: "Priest not found" });
       return res.status(200).json({ priest: publicPriest(priest) });
+    }
+
+    if (req.method === "PUT" && pathname.startsWith("/priests/")) {
+      const userId = userIdFromAuth(req);
+      if (!userId) return res.status(401).json({ message: "Login required." });
+      const user = await store.userById(userId);
+      const priestId = decodeURIComponent(pathname.split("/")[2] || "");
+      if (!user || user.role !== "priest" || user.priestId !== priestId) {
+        return res.status(403).json({ message: "You can edit only your own Vadhiyar profile." });
+      }
+
+      const current = await store.priestById(priestId);
+      if (!current) return res.status(404).json({ message: "Priest not found" });
+
+      const updates = createPriest({ ...current, ...bodyFrom(req) });
+      updates.id = current.id;
+      updates.createdAt = current.createdAt;
+      const updated = await store.updatePriest(priestId, updates);
+      return res.status(200).json({ priest: publicPriest(updated || updates) });
     }
 
     if (req.method === "POST" && pathname === "/priests") {

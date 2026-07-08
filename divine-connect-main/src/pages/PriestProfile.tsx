@@ -21,11 +21,6 @@ import {
 } from "lucide-react";
 import { usePriest } from "@/lib/priests";
 
-const formatPriestNumber = (id: string) => {
-  const digits = id.match(/\d+/g)?.join("") || "1";
-  return `PS-${digits.padStart(4, "0").slice(-4)}`;
-};
-
 const PriestProfile = () => {
   const { id } = useParams();
   const [bookingModalOpen, setBookingModalOpen] = useState(false);
@@ -52,7 +47,6 @@ const PriestProfile = () => {
     );
   }
 
-  const priestNumber = formatPriestNumber(priest.id);
   const mapAddress = priest.address || priest.location;
   const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapAddress)}`;
   const phoneDigits = priest.phone.replace(/\D/g, "");
@@ -74,126 +68,66 @@ const PriestProfile = () => {
             Back to Search
           </Link>
 
-          <div className="grid lg:grid-cols-3 gap-8">
-            {/* Left Column - Profile */}
-            <div className="lg:col-span-2 space-y-6">
-              {/* Profile Header */}
-              <div className="bg-card rounded-2xl shadow-card overflow-hidden">
-                <div className="relative h-48 gradient-warm">
-                  <div className="absolute -bottom-16 left-6">
-                    <img
-                      src={priest.image}
-                      alt={priest.name}
-                      className="w-32 h-32 rounded-2xl border-4 border-background object-cover shadow-elevated"
-                    />
+          <div className="grid gap-8 lg:grid-cols-[7fr_3fr]">
+            <div className="overflow-hidden rounded-2xl bg-card shadow-card">
+              <div className="relative min-h-[520px]">
+                <img src={priest.image} alt={priest.name} className="absolute inset-0 h-full w-full object-cover" />
+                <div className="absolute inset-0 bg-gradient-to-t from-foreground/90 via-foreground/20 to-transparent" />
+                <div className="absolute bottom-0 left-0 right-0 p-6 md:p-8">
+                  <div className="flex flex-wrap items-center gap-3">
+                    {priest.available && (
+                      <Badge variant="success" className="flex items-center gap-1">
+                        <CheckCircle className="w-3 h-3" />
+                        Available
+                      </Badge>
+                    )}
+                    {serviceModes.map((mode) => (
+                      <Badge key={mode} variant={mode === "Virtual" ? "gold" : "saffron"} className="flex items-center gap-1">
+                        {mode === "Virtual" ? <Video className="w-3 h-3" /> : <MapPin className="w-3 h-3" />}
+                        {mode}
+                      </Badge>
+                    ))}
                   </div>
-                </div>
-                <div className="pt-20 pb-6 px-6">
-                  <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4">
-                    <div>
-                      <div className="flex items-center gap-3 mb-2">
-                        <h1 className="font-serif text-2xl md:text-3xl font-bold text-foreground">
-                          {priest.name}
-                        </h1>
-                        {priest.available && (
-                          <Badge variant="success" className="flex items-center gap-1">
-                            <CheckCircle className="w-3 h-3" />
-                            Available
-                          </Badge>
-                        )}
-                      </div>
-                      <div className="flex flex-wrap items-center gap-4 text-sm text-muted-foreground">
-                        <div className="rounded-full bg-saffron/10 px-3 py-1">
-                          <span className="font-medium text-saffron">Unique No. {priestNumber}</span>
-                        </div>
-                        <div className="flex items-center gap-1">
-                          <MapPin className="w-4 h-4" />
-                          {priest.location}
-                        </div>
-                        <div className="flex items-center gap-1">
-                          <Clock className="w-4 h-4" />
-                          {priest.experience} experience
-                        </div>
-                      </div>
-                      <div className="mt-4 flex flex-wrap gap-2">
-                        {serviceModes.map((mode) => (
-                          <Badge key={mode} variant={mode === "Virtual" ? "gold" : "saffron"} className="flex items-center gap-1">
-                            {mode === "Virtual" ? <Video className="w-3 h-3" /> : <MapPin className="w-3 h-3" />}
-                            {mode}
-                          </Badge>
-                        ))}
-                      </div>
-                    </div>
-                    <Button variant="hero" size="lg" onClick={() => setBookingModalOpen(true)}>
-                      <Calendar className="w-4 h-4" />
-                      Book Now
-                    </Button>
+                  <h1 className="mt-4 font-serif text-3xl font-bold text-primary-foreground md:text-5xl">{priest.name}</h1>
+                  <div className="mt-3 flex flex-wrap gap-4 text-sm text-primary-foreground/90">
+                    <span className="inline-flex items-center gap-1"><MapPin className="h-4 w-4" />{priest.location}</span>
+                    <span className="inline-flex items-center gap-1"><Clock className="h-4 w-4" />{priest.experience} experience</span>
                   </div>
-                </div>
-              </div>
-
-              {/* About */}
-              <div className="bg-card rounded-2xl shadow-card p-6">
-                <h2 className="font-serif text-xl font-semibold text-foreground mb-4">About</h2>
-                <p className="text-muted-foreground leading-relaxed">{priest.bio}</p>
-              </div>
-
-              {/* Services */}
-              <div className="bg-card rounded-2xl shadow-card p-6">
-                <h2 className="font-serif text-xl font-semibold text-foreground mb-4">Categories of Pujas</h2>
-                <div className="grid sm:grid-cols-2 gap-3">
-                  {priest.specialties.map((specialty) => (
-                    <div
-                      key={specialty}
-                      className="flex items-center gap-3 p-3 rounded-xl bg-muted/50"
-                    >
-                      <div className="w-10 h-10 rounded-lg gradient-primary flex items-center justify-center">
-                        <CheckCircle className="w-5 h-5 text-primary-foreground" />
-                      </div>
-                      <span className="font-medium text-foreground">{specialty}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              {/* Pujas Performed */}
-              <div className="bg-card rounded-2xl shadow-card p-6">
-                <h2 className="font-serif text-xl font-semibold text-foreground mb-4">No. of Pujas Performed</h2>
-                <div className="grid sm:grid-cols-2 gap-3">
-                  {Object.entries(priest.pujaCounts || {}).map(([name, count]) => (
-                    <div key={name} className="flex items-center justify-between rounded-xl bg-muted/50 p-4">
-                      <span className="font-medium text-foreground">{name}</span>
-                      <Badge variant="gold">{count}</Badge>
-                    </div>
-                  ))}
+                  <Button variant="hero" size="lg" className="mt-6" onClick={() => setBookingModalOpen(true)}>
+                    <Calendar className="w-4 h-4" />
+                    Book Now
+                  </Button>
                 </div>
               </div>
             </div>
 
-            {/* Right Column - Sidebar */}
-            <div className="space-y-6">
-              {/* Pricing */}
-              <div className="bg-card rounded-2xl shadow-card p-6">
-                <h3 className="font-serif text-lg font-semibold text-foreground mb-4">Pricing</h3>
-                <div className="text-2xl font-bold text-saffron mb-2">{priest.priceRange}</div>
-                <p className="text-sm text-muted-foreground mb-4">
-                  Pricing varies based on ritual type and requirements
-                </p>
-                <Button variant="hero" className="w-full" onClick={() => setBookingModalOpen(true)}>
-                  Book Appointment
-                </Button>
+            <div className="space-y-5">
+              <div className="rounded-2xl bg-card p-5 shadow-card">
+                <h2 className="font-serif text-xl font-semibold text-foreground mb-3">Full Details</h2>
+                <p className="text-sm leading-relaxed text-muted-foreground">{priest.bio}</p>
               </div>
 
-              {/* Quick Info */}
-              <div className="bg-card rounded-2xl shadow-card p-6">
-                <h3 className="font-serif text-lg font-semibold text-foreground mb-4">Quick Info</h3>
-                <div className="space-y-4">
-                  <div className="flex items-start gap-3">
-                    <div>
-                      <p className="text-sm text-muted-foreground">Unique Number</p>
-                      <p className="font-medium text-foreground">{priestNumber}</p>
+              <div className="rounded-2xl bg-card p-5 shadow-card">
+                <h3 className="font-serif text-lg font-semibold text-foreground mb-3">Puja Categories</h3>
+                <div className="space-y-2">
+                  {priest.specialties.map((specialty) => (
+                    <div key={specialty} className="flex items-center gap-2 rounded-xl bg-muted/50 p-3">
+                      <CheckCircle className="h-4 w-4 text-saffron" />
+                      <span className="text-sm font-medium text-foreground">{specialty}</span>
                     </div>
-                  </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="rounded-2xl bg-card p-5 shadow-card">
+                <h3 className="font-serif text-lg font-semibold text-foreground mb-3">Pricing</h3>
+                <div className="text-2xl font-bold text-saffron">{priest.priceRange}</div>
+                <p className="mt-1 text-sm text-muted-foreground">Varies by ritual type and requirements.</p>
+              </div>
+
+              <div className="rounded-2xl bg-card p-5 shadow-card">
+                <h3 className="font-serif text-lg font-semibold text-foreground mb-3">Quick Info</h3>
+                <div className="space-y-4">
                   <div className="flex items-start gap-3">
                     <div className="w-10 h-10 rounded-lg bg-muted flex items-center justify-center">
                       <Video className="w-5 h-5 text-primary" />
@@ -241,8 +175,21 @@ const PriestProfile = () => {
                 </div>
               </div>
 
-              {/* Contact */}
-              <div className="bg-card rounded-2xl shadow-card p-6">
+              {Object.keys(priest.pujaCounts || {}).length > 0 && (
+                <div className="rounded-2xl bg-card p-5 shadow-card">
+                  <h3 className="font-serif text-lg font-semibold text-foreground mb-3">Pujas Performed</h3>
+                  <div className="space-y-2">
+                    {Object.entries(priest.pujaCounts || {}).map(([name, count]) => (
+                      <div key={name} className="flex items-center justify-between rounded-xl bg-muted/50 p-3">
+                        <span className="text-sm font-medium text-foreground">{name}</span>
+                        <Badge variant="gold">{count}</Badge>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              <div className="bg-card rounded-2xl shadow-card p-5">
                 <h3 className="font-serif text-lg font-semibold text-foreground mb-4">Contact</h3>
                 <div className="space-y-3">
                   <a

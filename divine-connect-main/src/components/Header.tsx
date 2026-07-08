@@ -1,30 +1,45 @@
 import { Link, useLocation } from "react-router-dom";
 import { Button } from "./ui/button";
-import { Menu, X, Flame } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { useState } from "react";
 import { useAuth } from "@/context/AuthContext";
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const location = useLocation();
+  const { user, logout } = useAuth();
 
   const navLinks = [
     { path: "/", label: "Home" },
-    { path: "/search", label: "Find Priests" },
-    { path: "/rituals", label: "Rituals" },
+    { path: "/#pandits", label: "Pandits" },
+    { path: "/#rituals", label: "Rituals" },
+    { path: "/#more", label: "More" },
   ];
 
-  const isActive = (path: string) => location.pathname === path;
+  const isActive = (path: string) =>
+    path === "/" ? location.pathname === "/" && !location.hash : location.hash === path.replace("/", "");
+
+  const handleNavClick = (path: string) => {
+    setIsMenuOpen(false);
+    if (path === "/" && location.pathname === "/") {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      return;
+    }
+    const hash = path.split("#")[1];
+    if (location.pathname === "/" && hash) {
+      window.requestAnimationFrame(() => {
+        document.getElementById(hash)?.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    }
+  };
 
   return (
     <header className="sticky top-0 z-50 site-saffron-header backdrop-blur-md border-b">
       <div className="container mx-auto px-4">
         <div className="flex items-center justify-between h-16 md:h-20">
           {/* Logo */}
-          <Link to="/" className="flex items-center gap-2 group">
-            <div className="w-10 h-10 rounded-full gradient-primary flex items-center justify-center shadow-warm group-hover:animate-glow transition-all">
-              <Flame className="w-5 h-5 text-primary-foreground" />
-            </div>
+          <Link to="/" onClick={() => handleNavClick("/")} className="flex items-center gap-2 group">
+            <img src="/pujaseva-logo.svg" alt="PujaSeva" className="h-11 w-11 rounded-xl shadow-warm" />
             <span className="font-serif text-xl md:text-2xl font-bold text-saffron">
               PujaSeva
             </span>
@@ -36,6 +51,7 @@ const Header = () => {
               <Link
                 key={link.path}
                 to={link.path}
+                onClick={() => handleNavClick(link.path)}
                 className={`text-sm font-medium transition-colors hover:text-primary-foreground ${
                   isActive(link.path)
                     ? "text-gold"
@@ -49,47 +65,34 @@ const Header = () => {
 
           {/* Desktop CTA */}
           <div className="hidden md:flex items-center gap-3">
-            {(() => {
-              try {
-                const { user, logout } = useAuth();
-                return user ? (
-                  <>
-                    <span className="text-sm">Hello, {user.name}</span>
-                    <Button variant="ghost" size="sm" onClick={() => logout()}>
-                      Log out
+            {user ? (
+              <>
+                {user.role === "priest" && (
+                  <Link to="/my-profile">
+                    <Button variant="ghost" size="sm">
+                      My Profile
                     </Button>
-                  </>
-                ) : (
-                  <>
-                    <Link to="/login">
-                      <Button variant="ghost" size="sm">
-                        Log In
-                      </Button>
-                    </Link>
-                    <Link to="/register-priest">
-                      <Button variant="hero" size="sm">
-                        Register as Priest
-                      </Button>
-                    </Link>
-                  </>
-                );
-              } catch (e) {
-                return (
-                  <>
-                    <Link to="/login">
-                      <Button variant="ghost" size="sm">
-                        Log In
-                      </Button>
-                    </Link>
-                    <Link to="/register-priest">
-                      <Button variant="hero" size="sm">
-                        Register as Priest
-                      </Button>
-                    </Link>
-                  </>
-                );
-              }
-            })()}
+                  </Link>
+                )}
+                <span className="text-sm">Hello, {user.name}</span>
+                <Button variant="ghost" size="sm" onClick={() => logout()}>
+                  Log out
+                </Button>
+              </>
+            ) : (
+              <>
+                <Link to="/login">
+                  <Button variant="ghost" size="sm">
+                    Log In
+                  </Button>
+                </Link>
+                <Link to="/register-priest">
+                  <Button variant="hero" size="sm">
+                    Register as Priest
+                  </Button>
+                </Link>
+              </>
+            )}
           </div>
 
           {/* Mobile Menu Button */}
@@ -109,27 +112,44 @@ const Header = () => {
                 <Link
                   key={link.path}
                   to={link.path}
+                  onClick={() => handleNavClick(link.path)}
                   className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
                     isActive(link.path)
                       ? "bg-primary/10 text-primary"
                       : "text-muted-foreground hover:bg-muted"
                   }`}
-                  onClick={() => setIsMenuOpen(false)}
                 >
                   {link.label}
                 </Link>
               ))}
               <div className="flex flex-col gap-2 mt-4 px-4">
-                <Link to="/login" className="w-full">
-                  <Button variant="outline" size="sm" className="w-full">
-                    Log In
-                  </Button>
-                </Link>
-                <Link to="/register-priest" className="w-full">
-                  <Button variant="hero" size="sm" className="w-full">
-                    Register as Priest
-                  </Button>
-                </Link>
+                {user ? (
+                  <>
+                    {user.role === "priest" && (
+                      <Link to="/my-profile" className="w-full" onClick={() => setIsMenuOpen(false)}>
+                        <Button variant="outline" size="sm" className="w-full">
+                          My Profile
+                        </Button>
+                      </Link>
+                    )}
+                    <Button variant="outline" size="sm" className="w-full" onClick={() => logout()}>
+                      Log out
+                    </Button>
+                  </>
+                ) : (
+                  <>
+                    <Link to="/login" className="w-full">
+                      <Button variant="outline" size="sm" className="w-full">
+                        Log In
+                      </Button>
+                    </Link>
+                    <Link to="/register-priest" className="w-full">
+                      <Button variant="hero" size="sm" className="w-full">
+                        Register as Priest
+                      </Button>
+                    </Link>
+                  </>
+                )}
               </div>
             </nav>
           </div>

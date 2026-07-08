@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -8,17 +8,17 @@ import BookingModal from "@/components/BookingModal";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import {
-  Search,
-  MapPin,
-  Star,
-  Shield,
-  Clock,
   ArrowRight,
-  Flame,
-  Heart,
-  CheckCircle,
+  BookOpen,
+  ChevronRight,
+  FlameKindling,
+  Users,
 } from "lucide-react";
 import heroBanner from "@/assets/hero-banner.jpg";
+import havanImg from "@/assets/ritual-havan.jpg";
+import satyanarayanImg from "@/assets/ritual-satyanarayan.jpg";
+import weddingImg from "@/assets/ritual-wedding.jpg";
+import ganeshImg from "@/assets/ritual-ganesh.jpg";
 import { usePriests } from "@/lib/priests";
 import type { Priest } from "@/types/priest";
 import { rituals } from "@/data/rituals";
@@ -26,43 +26,151 @@ import { rituals } from "@/data/rituals";
 const Index = () => {
   const [bookingModalOpen, setBookingModalOpen] = useState(false);
   const [selectedPriest, setSelectedPriest] = useState<Priest | null>(null);
+  const [activeExplore, setActiveExplore] = useState("rituals");
   const { data: priests = [], isLoading } = usePriests();
   const featuredPriests = priests.slice(0, 3);
-  const quickRituals = rituals.slice(0, 4);
+
+  useEffect(() => {
+    const syncHash = () => {
+      const target = window.location.hash.replace("#", "");
+      if (["more", "rituals"].includes(target)) setActiveExplore(target);
+      if (!target) return;
+      window.requestAnimationFrame(() => {
+        document.getElementById(target)?.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    };
+
+    syncHash();
+    window.addEventListener("hashchange", syncHash);
+    return () => window.removeEventListener("hashchange", syncHash);
+  }, []);
 
   const handleBookPriest = (priest: Priest) => {
     setSelectedPriest(priest);
     setBookingModalOpen(true);
   };
 
-  const features = [
+  const ceremonies = [
     {
-      icon: MapPin,
-      title: "Location Based",
-      description: "Find priests in your area with distance-based search",
+      name: "Ayush Homam",
+      tamil: "Aayushya Homam",
+      image: havanImg,
+      description: "A longevity and wellbeing homam commonly performed for children and important birthday milestones.",
     },
     {
-      icon: Shield,
-      title: "Verified Priests",
-      description: "All priests are verified for authenticity and expertise",
+      name: "Poonal",
+      tamil: "Upanayanam / Yagnopaveetham",
+      image: satyanarayanImg,
+      description: "The sacred thread ceremony where the child is initiated into Gayatri mantra and disciplined Vedic learning.",
     },
     {
-      icon: Star,
-      title: "Detailed Profiles",
-      description: "Compare services, experience, contact details, and bio",
+      name: "Marriage",
+      tamil: "Vivaham / Kalyanam",
+      image: weddingImg,
+      description: "Traditional Hindu wedding ceremony with homam, vows, family rituals, and blessings.",
     },
     {
-      icon: Clock,
-      title: "Easy Scheduling",
-      description: "Book appointments that fit your ceremony schedule",
+      name: "Sasti",
+      tamil: "Shasti / Sashti Viratham",
+      image: ganeshImg,
+      description: "Murugan-focused observance and puja, often connected with family prayers, protection, and wellbeing.",
+    },
+    {
+      name: "60 Years",
+      tamil: "Shashtiabdapoorthi",
+      image: havanImg,
+      description: "A 60th-year blessing ceremony marking the completion of the traditional sixty-year cycle.",
+    },
+    {
+      name: "80 Years",
+      tamil: "Sathabhishekam",
+      image: satyanarayanImg,
+      description: "An 80th-year elder blessing ceremony, usually performed with family prayers and Vedic rituals.",
     },
   ];
+
+  const exploreTabs = [
+    { id: "more", label: "More", icon: ChevronRight },
+    { id: "pandits", label: "Pandits", icon: Users },
+    { id: "rituals", label: "Rituals", icon: FlameKindling },
+  ];
+
+  const renderExploreDetails = () => {
+    if (activeExplore === "pandits") {
+      return (
+        <div>
+          <h3 className="font-serif text-2xl font-bold text-foreground">Find the right Pandit</h3>
+          <p className="mt-2 text-muted-foreground">
+            Browse by experience, availability, puja categories, and ceremony fit. Full details open only after selecting a Pandit.
+          </p>
+          <Button className="mt-5" variant="hero" asChild>
+            <Link to="/search">View Pandits <ArrowRight className="h-4 w-4" /></Link>
+          </Button>
+        </div>
+      );
+    }
+
+    if (activeExplore === "rituals") {
+      return (
+        <div className="space-y-8">
+          <div>
+            <h3 className="font-serif text-2xl font-bold text-foreground">Rituals</h3>
+            <p className="mt-2 text-muted-foreground">The original pujas are still here, with their pictures and details.</p>
+            <div className="mt-5 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
+              {rituals.map((ritual) => (
+                <RitualCard key={ritual.id} {...ritual} />
+              ))}
+            </div>
+          </div>
+          <div>
+            <h3 className="font-serif text-2xl font-bold text-foreground">Ceremonies</h3>
+            <p className="mt-2 text-muted-foreground">Additional Brahmin ceremony categories with familiar naming.</p>
+            <div className="mt-5 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+              {ceremonies.map((ceremony) => (
+                <div key={ceremony.name} className="overflow-hidden rounded-2xl bg-card shadow-card">
+                  <div className="relative h-44">
+                    <img src={ceremony.image} alt={ceremony.name} className="h-full w-full object-cover" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-foreground/80 via-foreground/20 to-transparent" />
+                    <div className="absolute bottom-3 left-3 right-3">
+                      <p className="font-serif text-xl font-semibold text-primary-foreground">{ceremony.name}</p>
+                      <p className="text-sm font-medium text-gold">{ceremony.tamil}</p>
+                    </div>
+                  </div>
+                  <div className="p-4">
+                    <p className="text-sm text-muted-foreground">{ceremony.description}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    if (activeExplore === "more") {
+      return (
+        <div>
+          <h3 className="font-serif text-2xl font-bold text-foreground">Simple booking flow</h3>
+          <p className="mt-2 text-muted-foreground">
+            Start with a ceremony, choose a Pandit, check full details, then book with customer contact and event details.
+          </p>
+          <div className="mt-5 grid gap-3 sm:grid-cols-3">
+            {["Search", "Review", "Book"].map((step) => (
+              <div key={step} className="rounded-xl bg-muted/60 p-4 text-center font-semibold text-foreground">{step}</div>
+            ))}
+          </div>
+        </div>
+      );
+    }
+
+    return null;
+  };
 
   return (
     <div className="min-h-screen home-page">
       <Header />
 
-      <section className="relative min-h-[90vh] flex items-center overflow-hidden">
+      <section className="relative min-h-[78vh] flex items-center overflow-hidden">
         <div className="absolute inset-0">
           <img
             src={heroBanner}
@@ -76,7 +184,7 @@ const Index = () => {
         <div className="container mx-auto px-4 relative z-10">
           <div className="max-w-2xl">
             <Badge variant="gold" className="mb-6 animate-fade-in border-gold/40 bg-gold/25 text-gold">
-              <Flame className="w-3 h-3 mr-1" />
+              <BookOpen className="w-3 h-3 mr-1" />
               Trusted Puja Booking
             </Badge>
 
@@ -90,94 +198,24 @@ const Index = () => {
               View real priest details, compare services, and book with clarity.
             </p>
 
-            <div className="bg-background/95 backdrop-blur rounded-2xl p-4 shadow-elevated border border-gold/30 animate-slide-up hover:border-gold/70 hover:shadow-warm transition-all duration-300" style={{ animationDelay: "0.2s" }}>
-              <div className="flex flex-col md:flex-row gap-4">
-                <div className="flex-1 flex items-center gap-3 px-4 py-3 bg-muted rounded-xl transition-colors focus-within:bg-gold/10 focus-within:ring-2 focus-within:ring-gold/50">
-                  <Search className="w-5 h-5 text-saffron" />
-                  <input
-                    type="text"
-                    placeholder="Search for ritual or ceremony..."
-                    className="flex-1 bg-transparent outline-none text-foreground placeholder:text-muted-foreground"
-                  />
-                </div>
-                <div className="flex items-center gap-3 px-4 py-3 bg-muted rounded-xl md:w-auto transition-colors focus-within:bg-gold/10 focus-within:ring-2 focus-within:ring-gold/50">
-                  <MapPin className="w-5 h-5 text-saffron" />
-                  <input
-                    type="text"
-                    placeholder="Your location"
-                    className="flex-1 bg-transparent outline-none text-foreground placeholder:text-muted-foreground md:w-40"
-                  />
-                </div>
-                <Button variant="hero" size="lg" asChild>
-                  <Link to="/search">
-                    Find Priests
-                    <ArrowRight className="w-4 h-4" />
-                  </Link>
-                </Button>
-              </div>
-              <div className="mt-4 flex flex-wrap gap-2">
-                {quickRituals.map((ritual) => (
-                  <Link
-                    key={ritual.id}
-                    to={`/rituals/${ritual.id}`}
-                    className="rounded-full border border-saffron/30 bg-saffron/10 px-3 py-1.5 text-xs font-semibold text-saffron transition-all hover:-translate-y-0.5 hover:bg-saffron hover:text-primary-foreground hover:shadow-warm"
-                  >
-                    {ritual.name}
-                  </Link>
-                ))}
-              </div>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-6 mt-8 animate-fade-in" style={{ animationDelay: "0.3s" }}>
-              <div className="flex items-center gap-2 text-primary-foreground/90">
-                <CheckCircle className="w-5 h-5 text-gold" />
-                <span className="text-sm">Detailed Priest Profiles</span>
-              </div>
-              <div className="flex items-center gap-2 text-primary-foreground/90">
-                <Shield className="w-5 h-5 text-gold" />
-                <span className="text-sm">Clear Booking Details</span>
-              </div>
-              <div className="flex items-center gap-2 text-primary-foreground/90">
-                <Heart className="w-5 h-5 text-gold" />
-                <span className="text-sm">Ceremony Support</span>
-              </div>
+            <div className="flex flex-col gap-3 sm:flex-row animate-slide-up" style={{ animationDelay: "0.2s" }}>
+              <Button variant="hero" size="lg" asChild>
+                <Link to="/search">
+                  Find Pandits
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+              </Button>
+              <Button variant="outline" size="lg" className="border-primary-foreground/60 bg-background/10 text-primary-foreground hover:bg-background hover:text-foreground" asChild>
+                <Link to="#rituals">View Rituals</Link>
+              </Button>
             </div>
           </div>
         </div>
       </section>
 
-      <section className="py-20 home-section-saffron">
+      <section id="pandits" className="scroll-mt-24 py-12 home-section-cream">
         <div className="container mx-auto px-4">
-          <div className="text-center mb-12">
-            <Badge variant="saffron" className="mb-4 bg-saffron text-primary-foreground border-saffron/40 home-neon-glow">Why Choose Us</Badge>
-            <h2 className="font-serif text-3xl md:text-4xl font-bold mb-4 home-force-title">
-              Everything You Need for Your <span className="text-saffron">Spiritual Journey</span>
-            </h2>
-            <p className="max-w-2xl mx-auto home-force-muted">
-              We make it simple to find and book experienced priests for religious ceremonies.
-            </p>
-          </div>
-
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {features.map((feature) => (
-              <div
-                key={feature.title}
-                className="home-force-card rounded-2xl p-6 shadow-card hover:shadow-elevated transition-all duration-300 hover:-translate-y-2 hover:border-saffron/60 border group"
-              >
-                <div className="w-14 h-14 rounded-xl gradient-primary flex items-center justify-center mb-4 group-hover:animate-glow group-hover:rotate-3 transition-transform">
-                  <feature.icon className="w-7 h-7 text-primary-foreground" />
-                </div>
-                <h3 className="font-serif text-xl font-semibold mb-2 home-force-title">{feature.title}</h3>
-                <p className="text-sm home-force-muted">{feature.description}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="py-20 home-section-cream">
-        <div className="container mx-auto px-4">
-          <div className="flex flex-col md:flex-row items-start md:items-center justify-between mb-12">
+          <div className="flex flex-col md:flex-row items-start md:items-center justify-between mb-8">
             <div>
               <Badge variant="gold" className="mb-4">Featured Priests</Badge>
               <h2 className="font-serif text-3xl md:text-4xl font-bold home-force-title">
@@ -195,62 +233,40 @@ const Index = () => {
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             {isLoading && <p className="home-force-muted">Loading registered priests...</p>}
             {!isLoading && featuredPriests.map((priest) => (
-              <PriestCard key={priest.id} {...priest} onBook={() => handleBookPriest(priest)} />
+              <PriestCard key={priest.id} {...priest} compact onBook={() => handleBookPriest(priest)} />
             ))}
           </div>
         </div>
       </section>
 
-      <section className="py-20 home-section-saffron">
+      <section id="rituals" className="scroll-mt-24 py-12 home-section-saffron">
         <div className="container mx-auto px-4">
-          <div className="flex flex-col md:flex-row items-start md:items-center justify-between mb-12">
-            <div>
-              <h2 className="font-serif text-3xl md:text-4xl font-bold home-force-title">
-                Explore Sacred <span className="text-saffron">Ceremonies</span>
-              </h2>
+          <span id="more" className="block scroll-mt-24" />
+          <div className="mb-8">
+            <Badge variant="saffron" className="mb-4 bg-saffron text-primary-foreground border-saffron/40">Explore</Badge>
+            <h2 className="font-serif text-3xl md:text-4xl font-bold home-force-title">
+              Choose by <span className="text-saffron">Ritual</span>
+            </h2>
+          </div>
+          <div className="grid gap-6 lg:grid-cols-[260px_1fr]">
+            <div className="rounded-2xl bg-card p-3 shadow-card">
+              {exploreTabs.map((tab) => (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => setActiveExplore(tab.id)}
+                  className={`mb-2 flex w-full items-center gap-3 rounded-xl px-4 py-3 text-left text-sm font-semibold transition-colors ${
+                    activeExplore === tab.id ? "bg-saffron text-primary-foreground" : "text-foreground hover:bg-muted"
+                  }`}
+                >
+                  <tab.icon className="h-4 w-4" />
+                  {tab.label}
+                </button>
+              ))}
             </div>
-            <Button variant="outline" className="mt-4 md:mt-0" asChild>
-              <Link to="/rituals">
-                View All Rituals
-                <ArrowRight className="w-4 h-4" />
-              </Link>
-            </Button>
-          </div>
-
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {rituals.map((ritual) => (
-              <RitualCard key={ritual.id} {...ritual} />
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="py-20 home-section-neon relative overflow-hidden">
-        <div className="cta-mandala cta-mandala-left" />
-        <div className="cta-mandala cta-mandala-right" />
-        <div className="cta-orb cta-orb-one" />
-        <div className="cta-orb cta-orb-two" />
-        <div className="cta-spark-field" />
-        <div className="absolute inset-0 bg-saffron/10" />
-        <div className="container mx-auto px-4 text-center relative z-10">
-          <h2 className="font-serif text-3xl md:text-4xl font-bold text-gold mb-4">
-            Ready to Begin Your Spiritual Journey?
-          </h2>
-          <p className="text-primary-foreground max-w-2xl mx-auto mb-8">
-            Find the right priest, view complete details, and keep your booking information clear.
-          </p>
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <Button variant="gold" size="xl" asChild>
-              <Link to="/search">
-                Find a Priest Now
-                <ArrowRight className="w-5 h-5" />
-              </Link>
-            </Button>
-            <Link to="/register-priest">
-              <Button variant="outline" size="xl" className="border-primary-foreground text-primary-foreground hover:bg-primary-foreground hover:text-foreground">
-                Register as Priest
-              </Button>
-            </Link>
+            <div className="rounded-2xl bg-card p-5 shadow-card md:p-6">
+              {renderExploreDetails()}
+            </div>
           </div>
         </div>
       </section>
