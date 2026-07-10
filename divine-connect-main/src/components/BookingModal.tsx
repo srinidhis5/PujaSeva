@@ -25,10 +25,10 @@ const timeSlots = [
 ];
 
 const rituals = [
-  { id: "ganapathi-homam", name: "Ganesh / Ganapathi Puja", price: "2,500" },
-  { id: "satyanarayana-vratham", name: "Satyanarayana Puja / Katha", price: "3,500" },
+  { id: "ganapathi-homam", name: "Sri Ganesh / Sri Ganapathi Puja", price: "2,500" },
+  { id: "satyanarayana-vratham", name: "Sri Satyanarayana Puja / Katha", price: "3,500" },
   { id: "griha-pravesam", name: "Griha Pravesh / Griha Pravesam", price: "5,500" },
-  { id: "navagraha-homam", name: "Navagraha Shanti / Homam", price: "4,500" },
+  { id: "navagraha-homam", name: "Sri Navagraha Shanti / Homam", price: "4,500" },
   { id: "ayush-homam", name: "Ayush Homam / Ayushya Havan", price: "4,500" },
   { id: "upanayanam-poonal", name: "Upanayanam / Janeu / Poonal", price: "12,000" },
   { id: "namakarana-naamkaran", name: "Namakarana / Naamkaran", price: "2,500" },

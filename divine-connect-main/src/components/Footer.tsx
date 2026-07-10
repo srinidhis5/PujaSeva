@@ -9,8 +9,8 @@ const Footer = () => {
   ];
 
   const popularServices = [
-    { label: "Ganesh / Ganapathi Puja", to: "/rituals/ganapathi-homam" },
-    { label: "Satyanarayana Puja", to: "/rituals/satyanarayana-vratham" },
+    { label: "Sri Ganesh / Sri Ganapathi Puja", to: "/rituals/ganapathi-homam" },
+    { label: "Sri Satyanarayana Puja", to: "/rituals/satyanarayana-vratham" },
     { label: "Griha Pravesh", to: "/rituals/griha-pravesam" },
     { label: "Vivah / Kalyanam", to: "/rituals/vivaham-kalyanam" },
   ];

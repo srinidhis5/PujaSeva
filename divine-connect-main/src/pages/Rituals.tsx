@@ -4,9 +4,17 @@ import RitualCard from "@/components/RitualCard";
 import { Badge } from "@/components/ui/badge";
 import { rituals } from "@/data/rituals";
 
-const categories = ["All", "Daily Puja", "Special Occasion", "Vedic Ritual", "Life Events"];
-
 const Rituals = () => {
+  const homamRituals = rituals.filter((ritual) => {
+    const text = `${ritual.name} ${ritual.description} ${ritual.category}`.toLowerCase();
+    return text.includes("homam") || text.includes("havan");
+  });
+  const pujaRituals = rituals.filter((ritual) => !homamRituals.includes(ritual));
+  const ritualModules = [
+    { title: "Pujas & Ceremonies", items: pujaRituals },
+    { title: "Homams & Havans", items: homamRituals },
+  ];
+
   return (
     <div className="min-h-screen alive-page bg-background">
       <Header />
@@ -25,32 +33,19 @@ const Rituals = () => {
         </div>
       </section>
 
-      {/* Categories */}
-      <section className="py-8 border-b border-border relative z-10">
-        <div className="container mx-auto px-4">
-          <div className="flex flex-wrap justify-center gap-3">
-            {categories.map((category) => (
-              <button
-                key={category}
-                className={`px-6 py-2 rounded-full text-sm font-medium transition-all ${
-                  category === "All"
-                    ? "gradient-primary text-primary-foreground"
-                    : "bg-muted text-muted-foreground hover:bg-muted/80"
-                }`}
-              >
-                {category}
-              </button>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* Rituals Grid */}
       <section className="py-16 relative z-10">
         <div className="container mx-auto px-4">
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {rituals.map((ritual) => (
-              <RitualCard key={ritual.id} {...ritual} />
+          <div className="space-y-12">
+            {ritualModules.map((module) => (
+              <div key={module.title}>
+                <h2 className="mb-6 font-serif text-2xl font-bold text-foreground">{module.title}</h2>
+                <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                  {module.items.map((ritual) => (
+                    <RitualCard key={ritual.id} {...ritual} />
+                  ))}
+                </div>
+              </div>
             ))}
           </div>
         </div>

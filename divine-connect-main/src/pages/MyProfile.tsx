@@ -190,7 +190,7 @@ const MyProfile = () => {
                   <Input value={address} onChange={(e) => setAddress(e.target.value)} />
                 </Field>
                 <Field label="Puja Categories">
-                  <Input value={specialties} onChange={(e) => setSpecialties(e.target.value)} placeholder="Ganesh Puja, Griha Pravesh" />
+                  <Input value={specialties} onChange={(e) => setSpecialties(e.target.value)} placeholder="Sri Ganesh Puja, Griha Pravesh" />
                 </Field>
                 <Field label="Service Modes">
                   <Input value={serviceModes} onChange={(e) => setServiceModes(e.target.value)} placeholder="In Person, Virtual" />

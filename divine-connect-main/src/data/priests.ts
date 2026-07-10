@@ -4,20 +4,20 @@ import priest3 from "@/assets/priest-3.jpg";
 import type { Priest } from "@/types/priest";
 
 const commonSpecialties = [
-  "Ganesh / Ganapathi Puja",
-  "Satyanarayana Puja / Katha",
+  "Sri Ganesh / Sri Ganapathi Puja",
+  "Sri Satyanarayana Puja / Katha",
   "Griha Pravesh / Griha Pravesam",
-  "Navagraha Shanti / Homam",
+  "Sri Navagraha Shanti / Homam",
   "Ayush Homam / Ayushya Havan",
   "Upanayanam / Janeu / Poonal",
   "Vivah / Vivaham / Kalyanam",
 ];
 
 const commonPujaCounts = {
-  "Ganesh / Ganapathi Puja": 50,
-  "Satyanarayana Puja / Katha": 65,
+  "Sri Ganesh / Sri Ganapathi Puja": 50,
+  "Sri Satyanarayana Puja / Katha": 65,
   "Griha Pravesh / Griha Pravesam": 25,
-  "Navagraha Shanti / Homam": 40,
+  "Sri Navagraha Shanti / Homam": 40,
 };
 
 const commonServiceModes = ["In Person", "Virtual"];
@@ -38,7 +38,7 @@ export const samplePriests: Priest[] = [
     pujaCounts: commonPujaCounts,
     priceRange: "Rs. 2,500 - Rs. 15,000",
     available: true,
-    bio: "Sankaran Vadhiyar conducts homams, vrathams, Griha Pravesh, Navagraha Shanti, Upanayanam, Janeu support, and family ceremonies with clear samagri guidance.",
+    bio: "Sankaran Vadhiyar conducts homams, vrathams, Griha Pravesh, Sri Navagraha Shanti, Upanayanam, Janeu support, and family ceremonies with clear samagri guidance.",
     languages: ["Tamil", "Sanskrit", "Hindi", "English"],
     education: "Veda and Agama studies",
     phone: "9444412345",
@@ -60,7 +60,7 @@ export const samplePriests: Priest[] = [
     pujaCounts: commonPujaCounts,
     priceRange: "Rs. 2,500 - Rs. 15,000",
     available: true,
-    bio: "Kumar Vadhiyar serves families for Ganesh Puja, Satyanarayana Katha, Griha Pravesh, Ayushya Havan, Namakarana, and auspicious family functions.",
+    bio: "Kumar Vadhiyar serves families for Sri Ganesh Puja, Sri Satyanarayana Katha, Griha Pravesh, Ayushya Havan, Namakarana, and auspicious family functions.",
     languages: ["Tamil", "Sanskrit", "Hindi", "Telugu", "English"],
     education: "Traditional Vedic training",
     phone: "9444412346",
@@ -82,7 +82,7 @@ export const samplePriests: Priest[] = [
     pujaCounts: commonPujaCounts,
     priceRange: "Rs. 2,500 - Rs. 15,000",
     available: true,
-    bio: "Sathya Vadhiyar performs Satyanarayana Puja, Griha Pravesam, Navagraha Homam, Upakarma support, and samskaras with attention to family customs.",
+    bio: "Sathya Vadhiyar performs Sri Satyanarayana Puja, Griha Pravesam, Sri Navagraha Homam, Upakarma support, and samskaras with attention to family customs.",
     languages: ["Tamil", "Sanskrit", "Kannada", "English"],
     education: "Vedic chanting and ritual training",
     phone: "9444412347",
@@ -104,7 +104,7 @@ export const samplePriests: Priest[] = [
     pujaCounts: commonPujaCounts,
     priceRange: "Rs. 2,500 - Rs. 15,000",
     available: true,
-    bio: "Mohan Vadhiyar supports homams and havans, Griha Pravesh, Navagraha Shanti, Vivah, Kalyanam, Shashtiabdapoorthi, and other milestone ceremonies.",
+    bio: "Mohan Vadhiyar supports homams and havans, Griha Pravesh, Sri Navagraha Shanti, Vivah, Kalyanam, Shashtiabdapoorthi, and other milestone ceremonies.",
     languages: ["Tamil", "Sanskrit", "Telugu", "Hindi", "English"],
     education: "Veda patashala training",
     phone: "9444412348",
@@ -126,7 +126,7 @@ export const samplePriests: Priest[] = [
     pujaCounts: commonPujaCounts,
     priceRange: "Rs. 2,500 - Rs. 15,000",
     available: true,
-    bio: "Narayanan Vadhiyar performs Ganesh or Ganapathi Puja, Satyanarayana Vratham, Griha Pravesam, Upanayanam, Vidyarambham, and Ayush Homam with complete preparation guidance.",
+    bio: "Narayanan Vadhiyar performs Sri Ganesh or Sri Ganapathi Puja, Sri Satyanarayana Vratham, Griha Pravesam, Upanayanam, Vidyarambham, and Ayush Homam with complete preparation guidance.",
     languages: ["Tamil", "Sanskrit", "Malayalam", "English"],
     education: "Traditional Vedic studies",
     phone: "9444412349",

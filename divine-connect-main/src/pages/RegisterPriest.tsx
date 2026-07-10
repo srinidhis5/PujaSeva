@@ -28,9 +28,9 @@ const experienceOptions = ["0-1 year", "1-5 years", "5-10 years", "> 10 years"];
 const eventOptions = [
   "All",
   "Griha Pravesh",
-  "Satyanarayana Puja",
-  "Ganapathy Puja",
-  "Navagraha Puja",
+  "Sri Satyanarayana Puja",
+  "Sri Ganapathy Puja",
+  "Sri Navagraha Puja",
 ];
 const serviceModeOptions = ["In Person", "Virtual"];
 

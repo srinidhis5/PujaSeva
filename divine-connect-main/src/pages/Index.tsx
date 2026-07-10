@@ -18,6 +18,15 @@ const Index = () => {
   const [selectedPriest, setSelectedPriest] = useState<Priest | null>(null);
   const { data: priests = [], isLoading } = usePriests();
   const featuredPriests = priests.slice(0, 3);
+  const homamRituals = rituals.filter((ritual) => {
+    const text = `${ritual.name} ${ritual.description} ${ritual.category}`.toLowerCase();
+    return text.includes("homam") || text.includes("havan");
+  });
+  const pujaRituals = rituals.filter((ritual) => !homamRituals.includes(ritual));
+  const ritualModules = [
+    { title: "Pujas & Ceremonies", items: pujaRituals },
+    { title: "Homams & Havans", items: homamRituals },
+  ];
 
   useEffect(() => {
     const scrollToHash = () => {
@@ -111,9 +120,16 @@ const Index = () => {
             </p>
           </div>
 
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-            {rituals.map((ritual) => (
-              <RitualCard key={ritual.id} {...ritual} homePreview />
+          <div className="space-y-10">
+            {ritualModules.map((module) => (
+              <div key={module.title}>
+                <h3 className="mb-4 font-serif text-2xl font-bold home-force-title">{module.title}</h3>
+                <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+                  {module.items.map((ritual) => (
+                    <RitualCard key={ritual.id} {...ritual} homePreview />
+                  ))}
+                </div>
+              </div>
             ))}
           </div>
 

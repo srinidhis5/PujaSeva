@@ -6,17 +6,17 @@ import satyanarayan from "@/assets/ritual-satyanarayan.jpg";
 export const rituals = [
   {
     id: "ganapathi-homam",
-    name: "Ganesh / Ganapathi Puja",
+    name: "Sri Ganesh / Sri Ganapathi Puja",
     image: ganeshImg,
-    description: "Ganesh Puja or Ganapathi Homam for new beginnings, house entry, weddings, and auspicious family functions.",
+    description: "Sri Ganesh Puja or Sri Ganapathi Homam for new beginnings, house entry, weddings, and auspicious family functions.",
     fullDescription:
-      "Ganesh Puja, Ganapathi Homam, or Ganapati Havan invokes Sri Maha Ganapathi before important family rituals. The priest conducts sankalp, kalasha puja, Ganapathi avahanam, homam or havan, poorna ahuti, and aarti or mangala harathi with guidance for samagri and family participation.",
+      "Sri Ganesh Puja, Sri Ganapathi Homam, or Sri Ganapati Havan invokes Sri Maha Ganapathi before important family rituals. The priest conducts sankalp, kalasha puja, Sri Ganapathi avahanam, homam or havan, poorna ahuti, and aarti or mangala harathi with guidance for samagri and family participation.",
     duration: "1.5-2 hours",
     priceRange: "2,500 - 5,000",
     category: "Homam",
     popularity: "High" as const,
     materials: [
-      "Turmeric Ganapathi or idol",
+      "Turmeric Sri Ganapathi or idol",
       "Coconut",
       "Durva grass",
       "Modakam or kozhukattai",
@@ -31,17 +31,17 @@ export const rituals = [
   },
   {
     id: "satyanarayana-vratham",
-    name: "Satyanarayana Puja / Katha",
+    name: "Sri Satyanarayana Puja / Katha",
     image: satyanarayan,
-    description: "Satyanarayana Puja, Katha, or Vratham for prosperity, gratitude, and family prayer after milestones.",
+    description: "Sri Satyanarayana Puja, Katha, or Vratham for prosperity, gratitude, and family prayer after milestones.",
     fullDescription:
-      "Satyanarayana Puja, Satyanarayan Katha, or Satyanarayana Vratham is performed across India after weddings, housewarming, birthdays, and fulfilled prayers. The ritual includes sankalpam, kalasha puja, Vishnu worship, katha parayanam, naivedyam or prasad, and aarti or mangala harathi.",
+      "Sri Satyanarayana Puja, Sri Satyanarayan Katha, or Sri Satyanarayana Vratham is performed across India after weddings, housewarming, birthdays, and fulfilled prayers. The ritual includes sankalpam, kalasha puja, Sri Vishnu worship, katha parayanam, naivedyam or prasad, and aarti or mangala harathi.",
     duration: "2-3 hours",
     priceRange: "3,000 - 6,000",
     category: "Vratham",
     popularity: "High" as const,
     materials: [
-      "Satyanarayana picture or idol",
+      "Sri Satyanarayana picture or idol",
       "Kalasham",
       "Tulasi leaves",
       "Panchamritam",
@@ -58,9 +58,9 @@ export const rituals = [
     id: "griha-pravesam",
     name: "Griha Pravesh / Griha Pravesam",
     image: havanImg,
-    description: "Housewarming ceremony with Ganesh Puja, Vastu Shanti, homam or havan, and regional home-entry customs.",
+    description: "Housewarming ceremony with Sri Ganesh Puja, Vastu Shanti, homam or havan, and regional home-entry customs.",
     fullDescription:
-      "Griha Pravesh or Griha Pravesam is the traditional house-entry ceremony. The priest guides the family through punyaha vachanam or shuddhi, Ganesh Puja, Vastu Shanti, kalasha puja, lamp or cow-entry customs where followed, milk boiling, and aarti or mangala harathi.",
+      "Griha Pravesh or Griha Pravesam is the traditional house-entry ceremony. The priest guides the family through punyaha vachanam or shuddhi, Sri Ganesh Puja, Vastu Shanti, kalasha puja, lamp or cow-entry customs where followed, milk boiling, and aarti or mangala harathi.",
     duration: "3-4 hours",
     priceRange: "5,000 - 12,000",
     category: "House Ceremony",
@@ -81,11 +81,11 @@ export const rituals = [
   },
   {
     id: "navagraha-homam",
-    name: "Navagraha Shanti / Homam",
+    name: "Sri Navagraha Shanti / Homam",
     image: havanImg,
     description: "Homam for the nine grahas, commonly performed for family wellbeing and graha shanti.",
     fullDescription:
-      "Navagraha Shanti, Navagraha Homam, or Navagraha Havan invokes Surya, Chandra, Angaraka or Mangal, Budha, Guru, Shukra, Shani, Rahu, and Ketu. The ceremony includes sankalpam, navagraha avahanam, offerings for each graha, mantras, poorna ahuti, and blessings.",
+      "Sri Navagraha Shanti, Sri Navagraha Homam, or Sri Navagraha Havan invokes Sri Surya, Sri Chandra, Sri Angaraka or Sri Mangal, Sri Budha, Sri Guru, Sri Shukra, Sri Shani, Sri Rahu, and Sri Ketu. The ceremony includes sankalpam, navagraha avahanam, offerings for each graha, mantras, poorna ahuti, and blessings.",
     duration: "2-3 hours",
     priceRange: "4,000 - 8,000",
     category: "Graha Shanti",
@@ -109,7 +109,7 @@ export const rituals = [
     image: havanImg,
     description: "Aayushya Homam for longevity and wellbeing, often performed for children and birthday milestones.",
     fullDescription:
-      "Ayush Homam or Ayushya Havan is performed for health, longevity, and blessings from Ayur Devata. It is common for first birthdays, janma nakshatra observances, and family wellbeing across South Indian and North Indian traditions.",
+      "Ayush Homam or Ayushya Havan is performed for health, longevity, and blessings from Sri Ayur Devata. It is common for first birthdays, janma nakshatra observances, and family wellbeing across South Indian and North Indian traditions.",
     duration: "2-3 hours",
     priceRange: "4,000 - 8,000",
     category: "Family Homam",
@@ -123,13 +123,13 @@ export const rituals = [
     image: satyanarayan,
     description: "Sacred thread ceremony, called Upanayanam, Janeu, Yagnopavit, or Poonal according to region.",
     fullDescription:
-      "Upanayanam, also called Janeu, Yagnopavit, or Poonal, is the sacred thread ceremony. The priest conducts punyaha vachanam or shuddhi, Ganesh Puja, yagnopaveetham rituals, Brahmopadesam, Gayatri mantra initiation, bhiksha customs, and family blessings.",
+      "Upanayanam, also called Janeu, Yagnopavit, or Poonal, is the sacred thread ceremony. The priest conducts punyaha vachanam or shuddhi, Sri Ganesh Puja, yagnopaveetham rituals, Brahmopadesam, Sri Gayatri mantra initiation, bhiksha customs, and family blessings.",
     duration: "4-5 hours",
     priceRange: "12,000 - 25,000",
     category: "Samskara",
     popularity: "High" as const,
     materials: ["Janeu or poonal sets", "Dhoti and angavastram", "Darbha", "Homa materials", "Kalasham", "Fruits", "Flowers", "Coconut", "Rice", "Dakshina items"],
-    benefits: ["Vedic initiation", "Gayatri upadesam", "Family samskara", "Spiritual discipline"],
+    benefits: ["Vedic initiation", "Sri Gayatri upadesam", "Family samskara", "Spiritual discipline"],
   },
   {
     id: "avani-avittam-upakarma",
@@ -137,7 +137,7 @@ export const rituals = [
     image: satyanarayan,
     description: "Annual sacred thread renewal and Veda study recommencement observed by Brahmin communities.",
     fullDescription:
-      "Upakarma, known as Avani Avittam in many Tamil homes, is the annual renewal of the yagnopaveetham. The priest guides sankalpam, kamokarsheet japam where applicable, rishi tarpanam, thread changing, and Gayatri japam instructions according to family tradition and Veda shakha.",
+      "Upakarma, known as Avani Avittam in many Tamil homes, is the annual renewal of the yagnopaveetham. The priest guides sankalpam, kamokarsheet japam where applicable, rishi tarpanam, thread changing, and Sri Gayatri japam instructions according to family tradition and Veda shakha.",
     duration: "1-2 hours",
     priceRange: "1,500 - 4,000",
     category: "Annual Observance",
@@ -151,7 +151,7 @@ export const rituals = [
     image: ganeshImg,
     description: "Pregnancy blessing ceremony for mother and child, observed as Seemantham, Srimantham, or Godh Bharai.",
     fullDescription:
-      "Seemantham is performed as a blessing for the expectant mother and child. The Vadhiyar guides Ganapathi puja, sankalpam, kalasha prayers, traditional family customs, and mangala harathi with attention to the family's sampradayam.",
+      "Seemantham is performed as a blessing for the expectant mother and child. The Vadhiyar guides Sri Ganapathi Puja, sankalpam, kalasha prayers, traditional family customs, and mangala harathi with attention to the family's sampradayam.",
     duration: "2-3 hours",
     priceRange: "5,000 - 12,000",
     category: "Family Ceremony",
@@ -165,7 +165,7 @@ export const rituals = [
     image: ganeshImg,
     description: "First rice-feeding ceremony for a child, performed with family blessings and puja.",
     fullDescription:
-      "Annaprasanam, Choroonu, or the first-rice ceremony marks the child's first formal feeding of cooked rice. The priest conducts Ganesh Puja, sankalpam, blessings for the child, naivedyam, and the family feeding ritual according to household tradition.",
+      "Annaprasanam, Choroonu, or the first-rice ceremony marks the child's first formal feeding of cooked rice. The priest conducts Sri Ganesh Puja, sankalpam, blessings for the child, naivedyam, and the family feeding ritual according to household tradition.",
     duration: "1-2 hours",
     priceRange: "2,500 - 6,000",
     category: "Child Ceremony",
@@ -179,7 +179,7 @@ export const rituals = [
     image: ganeshImg,
     description: "Baby naming ceremony observed as Namakarana, Naamkaran, or cradle ceremony according to region.",
     fullDescription:
-      "Namakarana or Naamkaran is the traditional naming ceremony for a child. The priest guides Ganesh Puja, sankalpam, nakshatra or rashi-based name prayer where followed, family blessings, and aarti or mangala harathi according to household custom.",
+      "Namakarana or Naamkaran is the traditional naming ceremony for a child. The priest guides Sri Ganesh Puja, sankalpam, nakshatra or rashi-based name prayer where followed, family blessings, and aarti or mangala harathi according to household custom.",
     duration: "1-2 hours",
     priceRange: "2,500 - 6,000",
     category: "Child Ceremony",
@@ -193,13 +193,13 @@ export const rituals = [
     image: satyanarayan,
     description: "First-learning ceremony for children, observed in Telugu, Kannada, Malayalam, Tamil, and other traditions.",
     fullDescription:
-      "Aksharabhyasam or Vidyarambham marks the child's first formal step into learning. The priest conducts Ganesh and Saraswati prayers, sankalpam, writing of first letters on rice or slate, blessings, and family participation according to regional custom.",
+      "Aksharabhyasam or Vidyarambham marks the child's first formal step into learning. The priest conducts Sri Ganesh and Sri Saraswati prayers, sankalpam, writing of first letters on rice or slate, blessings, and family participation according to regional custom.",
     duration: "1-2 hours",
     priceRange: "2,500 - 5,000",
     category: "Child Ceremony",
     popularity: "Medium" as const,
-    materials: ["Rice tray or slate", "Turmeric", "Kumkum", "Flowers", "Fruits", "Coconut", "Saraswati picture", "Deepam", "Akshata"],
-    benefits: ["Learning blessing", "Saraswati prayers", "Child milestone", "Auspicious beginning"],
+    materials: ["Rice tray or slate", "Turmeric", "Kumkum", "Flowers", "Fruits", "Coconut", "Sri Saraswati picture", "Deepam", "Akshata"],
+    benefits: ["Learning blessing", "Sri Saraswati prayers", "Child milestone", "Auspicious beginning"],
   },
   {
     id: "mundan-chudakarana",
@@ -207,7 +207,7 @@ export const rituals = [
     image: havanImg,
     description: "First hair-offering ceremony for children, called Mundan, Chudakarana, or Choula in different regions.",
     fullDescription:
-      "Mundan, Chudakarana, or Choula is the child's first hair-offering ceremony. The priest guides sankalpam, Ganesh Puja, prayers for the child, family customs around the hair offering, naivedyam, and aarti or mangala harathi.",
+      "Mundan, Chudakarana, or Choula is the child's first hair-offering ceremony. The priest guides sankalpam, Sri Ganesh Puja, prayers for the child, family customs around the hair offering, naivedyam, and aarti or mangala harathi.",
     duration: "1-2 hours",
     priceRange: "2,500 - 6,000",
     category: "Child Ceremony",
@@ -235,7 +235,7 @@ export const rituals = [
     image: weddingImg,
     description: "60th-year blessing ceremony marking completion of the traditional sixty-year cycle.",
     fullDescription:
-      "Shashtiabdapoorthi or Ugraratha Shanti is performed around the 60th birthday as a renewal and blessing ceremony. It commonly includes Ganesh Puja, Ayush Homam or Havan, Kalasha Puja, couple blessings, mangalyam renewal where followed, and family ashirvadam.",
+      "Shashtiabdapoorthi or Ugraratha Shanti is performed around the 60th birthday as a renewal and blessing ceremony. It commonly includes Sri Ganesh Puja, Ayush Homam or Havan, Kalasha Puja, couple blessings, mangalyam renewal where followed, and family ashirvadam.",
     duration: "3-5 hours",
     priceRange: "12,000 - 28,000",
     category: "Milestone Ceremony",
@@ -261,14 +261,14 @@ export const rituals = [
     id: "shasti-viratham",
     name: "Skanda Shashti / Sashti Vratham",
     image: ganeshImg,
-    description: "Murugan or Subramanya-focused observance with puja and prayers for protection, discipline, and family wellbeing.",
+    description: "Sri Murugan or Sri Subramanya-focused observance with puja and prayers for protection, discipline, and family wellbeing.",
     fullDescription:
-      "Shasti or Sashti Viratham is associated with Lord Murugan. The Vadhiyar may conduct Subrahmanya puja, sankalpam, archana, homam where requested, and family prayers according to the observance and household custom.",
+      "Shasti or Sashti Viratham is associated with Sri Murugan. The Vadhiyar may conduct Sri Subrahmanya Puja, sankalpam, archana, homam where requested, and family prayers according to the observance and household custom.",
     duration: "1-2 hours",
     priceRange: "2,500 - 6,000",
     category: "Festival Puja",
     popularity: "Medium" as const,
-    materials: ["Murugan picture or idol", "Flowers", "Fruits", "Panchamritam", "Coconut", "Betel leaves", "Camphor", "Deepam", "Naivedyam"],
-    benefits: ["Protection prayers", "Discipline", "Family wellbeing", "Murugan blessings"],
+    materials: ["Sri Murugan picture or idol", "Flowers", "Fruits", "Panchamritam", "Coconut", "Betel leaves", "Camphor", "Deepam", "Naivedyam"],
+    benefits: ["Protection prayers", "Discipline", "Family wellbeing", "Sri Murugan blessings"],
   },
 ];
