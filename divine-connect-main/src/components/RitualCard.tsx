@@ -1,4 +1,4 @@
-import { Clock, IndianRupee, Users } from "lucide-react";
+import { Clock, IndianRupee } from "lucide-react";
 import { Button } from "./ui/button";
 import { Badge } from "./ui/badge";
 import { Link } from "react-router-dom";
@@ -12,6 +12,7 @@ interface RitualCardProps {
   priceRange: string;
   category: string;
   popularity: "High" | "Medium" | "Low";
+  homePreview?: boolean;
 }
 
 const RitualCard = ({
@@ -23,6 +24,7 @@ const RitualCard = ({
   priceRange,
   category,
   popularity,
+  homePreview = false,
 }: RitualCardProps) => {
   const popularityColor = {
     High: "saffron",
@@ -41,9 +43,11 @@ const RitualCard = ({
         <div className="absolute inset-0 bg-gradient-to-t from-foreground/80 via-foreground/30 to-transparent" />
         <div className="absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-gold/25 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
         <div className="absolute bottom-3 left-3 right-3">
-          <Badge variant={popularityColor[popularity]} className="mb-2">
-            {popularity} Demand
-          </Badge>
+          {!homePreview && (
+            <Badge variant={popularityColor[popularity]} className="mb-2">
+              {popularity} Demand
+            </Badge>
+          )}
           <h3 className="font-serif text-xl font-semibold text-primary-foreground group-hover:text-gold transition-colors">
             {name}
           </h3>
@@ -51,27 +55,40 @@ const RitualCard = ({
       </div>
 
       <div className="p-5">
-        <Badge variant="maroon" className="mb-3">
-          {category}
-        </Badge>
-        <p className="text-sm text-muted-foreground mb-4 line-clamp-2">
+        {!homePreview && (
+          <Badge variant="maroon" className="mb-3">
+            {category}
+          </Badge>
+        )}
+        <p className={`text-sm text-muted-foreground ${homePreview ? "line-clamp-4" : "mb-4 line-clamp-2"}`}>
           {description}
         </p>
 
-        <div className="flex items-center gap-4 mb-5 text-sm">
-          <div className="flex items-center gap-1 text-muted-foreground">
-            <Clock className="w-4 h-4" />
-            <span>{duration}</span>
-          </div>
-          <div className="flex items-center gap-1 text-primary font-medium">
-            <IndianRupee className="w-4 h-4" />
-            <span>{priceRange}</span>
-          </div>
-        </div>
+        {!homePreview && (
+          <>
+            <div className="flex items-center gap-4 mb-5 text-sm">
+              <div className="flex items-center gap-1 text-muted-foreground">
+                <Clock className="w-4 h-4" />
+                <span>{duration}</span>
+              </div>
+              <div className="flex items-center gap-1 text-primary font-medium">
+                <IndianRupee className="w-4 h-4" />
+                <span>{priceRange}</span>
+              </div>
+            </div>
 
-        <Button variant="outline" className="w-full hover:scale-[1.02]" asChild>
-          <Link to={`/rituals/${id}`}>View Details & Materials</Link>
-        </Button>
+            <Button variant="outline" className="w-full hover:scale-[1.02]" asChild>
+              <Link to={`/rituals/${id}`}>View Details & Materials</Link>
+            </Button>
+          </>
+        )}
+        {homePreview && (
+          <div className="mt-4">
+            <Link to={`/rituals/${id}`} className="text-sm font-semibold text-saffron hover:text-primary">
+              Read full details
+            </Link>
+          </div>
+        )}
       </div>
     </div>
   );
