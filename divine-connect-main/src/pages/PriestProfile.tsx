@@ -68,9 +68,9 @@ const PriestProfile = () => {
             Back to Search
           </Link>
 
-          <div className="grid gap-8 lg:grid-cols-[7fr_3fr]">
+          <div className="grid gap-8 lg:grid-cols-[minmax(320px,0.95fr)_minmax(0,1.05fr)]">
             <div className="overflow-hidden rounded-2xl bg-card shadow-card">
-              <div className="relative min-h-[520px]">
+              <div className="relative min-h-[480px]">
                 <img src={priest.image} alt={priest.name} className="absolute inset-0 h-full w-full object-cover" />
                 <div className="absolute inset-0 bg-gradient-to-t from-foreground/90 via-foreground/20 to-transparent" />
                 <div className="absolute bottom-0 left-0 right-0 p-6 md:p-8">
@@ -101,8 +101,8 @@ const PriestProfile = () => {
               </div>
             </div>
 
-            <div className="space-y-5">
-              <div className="rounded-2xl bg-card p-5 shadow-card">
+            <div className="grid gap-5 sm:grid-cols-2">
+              <div className="rounded-2xl bg-card p-5 shadow-card sm:col-span-2">
                 <h2 className="font-serif text-xl font-semibold text-foreground mb-3">Full Details</h2>
                 <p className="text-sm leading-relaxed text-muted-foreground">{priest.bio}</p>
               </div>
@@ -176,9 +176,9 @@ const PriestProfile = () => {
               </div>
 
               {Object.keys(priest.pujaCounts || {}).length > 0 && (
-                <div className="rounded-2xl bg-card p-5 shadow-card">
+                <div className="rounded-2xl bg-card p-5 shadow-card sm:col-span-2">
                   <h3 className="font-serif text-lg font-semibold text-foreground mb-3">Pujas Performed</h3>
-                  <div className="space-y-2">
+                  <div className="grid gap-2 sm:grid-cols-2">
                     {Object.entries(priest.pujaCounts || {}).map(([name, count]) => (
                       <div key={name} className="flex items-center justify-between rounded-xl bg-muted/50 p-3">
                         <span className="text-sm font-medium text-foreground">{name}</span>
@@ -189,9 +189,9 @@ const PriestProfile = () => {
                 </div>
               )}
 
-              <div className="bg-card rounded-2xl shadow-card p-5">
+              <div className="bg-card rounded-2xl shadow-card p-5 sm:col-span-2">
                 <h3 className="font-serif text-lg font-semibold text-foreground mb-4">Contact</h3>
-                <div className="space-y-3">
+                <div className="grid gap-3 sm:grid-cols-3">
                   <a
                     href={`tel:${priest.phone}`}
                     className="flex items-center gap-3 p-3 rounded-xl bg-muted/50 hover:bg-muted transition-colors"

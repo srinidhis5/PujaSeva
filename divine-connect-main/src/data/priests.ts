@@ -4,19 +4,20 @@ import priest3 from "@/assets/priest-3.jpg";
 import type { Priest } from "@/types/priest";
 
 const commonSpecialties = [
-  "Ganesh Puja",
-  "Satyanarayana Vritham",
-  "Griha Pravesh",
-  "Navagraha Puja",
-  "Havan / Homam",
-  "Wedding Ceremony",
+  "Ganapathi Homam",
+  "Satyanarayana Puja / Vratham",
+  "Griha Pravesam",
+  "Navagraha Homam",
+  "Ayush Homam",
+  "Upanayanam / Poonal",
+  "Vivaham / Kalyanam",
 ];
 
 const commonPujaCounts = {
-  "Ganesh Puja": 50,
-  "Satyanarayana Vritham": 65,
-  "Griha Pravesh": 25,
-  "Navagraha Puja": 40,
+  "Ganapathi Homam": 50,
+  "Satyanarayana Puja / Vratham": 65,
+  "Griha Pravesam": 25,
+  "Navagraha Homam": 40,
 };
 
 const commonServiceModes = ["In Person", "Virtual"];
@@ -37,7 +38,7 @@ export const samplePriests: Priest[] = [
     pujaCounts: commonPujaCounts,
     priceRange: "Rs. 2,500 - Rs. 15,000",
     available: true,
-    bio: "Sankaran Vadhiyar conducts traditional Hindu pujas, vrithams, griha pravesh, navagraha puja, homams, and family ceremonies with clear guidance on samagri and procedure.",
+    bio: "Sankaran Vadhiyar conducts Tamil Brahmin homams, vrathams, Griha Pravesam, Navagraha Homam, Upanayanam, and family ceremonies with clear samagri guidance.",
     languages: ["Tamil", "Sanskrit", "English"],
     education: "Veda and Agama studies",
     phone: "9444412345",
@@ -59,7 +60,7 @@ export const samplePriests: Priest[] = [
     pujaCounts: commonPujaCounts,
     priceRange: "Rs. 2,500 - Rs. 15,000",
     available: true,
-    bio: "Kumar Vadhiyar serves families across Adayar and nearby areas for Ganesh Puja, Satyanarayana Vritham, griha pravesh, navagraha puja, and auspicious home functions.",
+    bio: "Kumar Vadhiyar serves families across Adayar for Ganapathi Homam, Satyanarayana Vratham, Griha Pravesam, Ayush Homam, and auspicious Tamil Brahmin functions.",
     languages: ["Tamil", "Sanskrit", "Hindi", "English"],
     education: "Traditional Vedic training",
     phone: "9444412346",
@@ -81,7 +82,7 @@ export const samplePriests: Priest[] = [
     pujaCounts: commonPujaCounts,
     priceRange: "Rs. 2,500 - Rs. 15,000",
     available: true,
-    bio: "Sathya Vadhiyar performs daily pujas, Satyanarayana Vritham, griha pravesh, navagraha puja, and homams with attention to family customs and timing.",
+    bio: "Sathya Vadhiyar performs Satyanarayana Vratham, Griha Pravesam, Navagraha Homam, Avani Avittam support, and samskaras with attention to family customs.",
     languages: ["Tamil", "Sanskrit", "English"],
     education: "Vedic chanting and ritual training",
     phone: "9444412347",
@@ -103,7 +104,7 @@ export const samplePriests: Priest[] = [
     pujaCounts: commonPujaCounts,
     priceRange: "Rs. 2,500 - Rs. 15,000",
     available: true,
-    bio: "Mohan Vadhiyar supports home ceremonies, homams, griha pravesh, navagraha puja, and wedding-related rituals for families in and around Adambakkam.",
+    bio: "Mohan Vadhiyar supports homams, Griha Pravesam, Navagraha Homam, Vivaham, Shashtiabdapoorthi, and other family milestone ceremonies.",
     languages: ["Tamil", "Sanskrit", "Telugu", "English"],
     education: "Veda patashala training",
     phone: "9444412348",
@@ -125,7 +126,7 @@ export const samplePriests: Priest[] = [
     pujaCounts: commonPujaCounts,
     priceRange: "Rs. 2,500 - Rs. 15,000",
     available: true,
-    bio: "Narayanan Vadhiyar performs Ganesh Puja, Satyanarayana Vritham, griha pravesh, navagraha puja, and homams with complete preparation guidance.",
+    bio: "Narayanan Vadhiyar performs Ganapathi Homam, Satyanarayana Vratham, Griha Pravesam, Upanayanam, and Ayush Homam with complete preparation guidance.",
     languages: ["Tamil", "Sanskrit", "English"],
     education: "Traditional Vedic studies",
     phone: "9444412349",

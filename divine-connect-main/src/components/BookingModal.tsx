@@ -25,12 +25,15 @@ const timeSlots = [
 ];
 
 const rituals = [
-  { id: "ganesh", name: "Ganesh Puja", price: "2,500" },
-  { id: "satyanarayan", name: "Satyanarayana Vritham", price: "3,500" },
-  { id: "griha-pravesh", name: "Griha Pravesh", price: "5,500" },
-  { id: "navagraha", name: "Navagraha Puja", price: "4,500" },
-  { id: "havan", name: "Havan / Homam", price: "4,000" },
-  { id: "wedding", name: "Wedding Ceremony", price: "15,000" },
+  { id: "ganapathi-homam", name: "Ganapathi Homam", price: "2,500" },
+  { id: "satyanarayana-vratham", name: "Satyanarayana Puja / Vratham", price: "3,500" },
+  { id: "griha-pravesam", name: "Griha Pravesam", price: "5,500" },
+  { id: "navagraha-homam", name: "Navagraha Homam", price: "4,500" },
+  { id: "ayush-homam", name: "Ayush Homam", price: "4,500" },
+  { id: "upanayanam-poonal", name: "Upanayanam / Poonal", price: "12,000" },
+  { id: "vivaham-kalyanam", name: "Vivaham / Kalyanam", price: "15,000" },
+  { id: "shashtiabdapoorthi", name: "Shashtiabdapoorthi", price: "12,000" },
+  { id: "sathabhishekam", name: "Sathabhishekam", price: "12,000" },
 ];
 
 const modeOptions = ["Physical", "Virtual", "Both"];
@@ -46,6 +49,30 @@ const bookingSteps = [
 
 const gateways = ["BillDesk", "Razorpay"];
 const paymentMethods = ["Debit Card / Credit Card", "GPay / PhonePe / Amazon Pay"];
+
+const toLocalDateValue = (date: Date) => {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
+};
+
+const buildAvailability = (priestId: string) => {
+  const seed = priestId.split("").reduce((total, char) => total + char.charCodeAt(0), 0);
+  const today = new Date();
+  return Array.from({ length: 21 }, (_, index) => {
+    const date = new Date(today);
+    date.setDate(today.getDate() + index);
+    const value = toLocalDateValue(date);
+    const booked = (index + seed) % 5 === 0 || (index + seed) % 9 === 0;
+    return {
+      value,
+      label: date.toLocaleDateString("en-IN", { day: "2-digit", month: "short" }),
+      weekday: date.toLocaleDateString("en-IN", { weekday: "short" }),
+      booked,
+    };
+  });
+};
 
 const BookingModal = ({ isOpen, onClose, priest }: BookingModalProps) => {
   const [step, setStep] = useState(1);
@@ -65,6 +92,14 @@ const BookingModal = ({ isOpen, onClose, priest }: BookingModalProps) => {
 
   const selectedRitualDetails = rituals.find((ritual) => ritual.id === selectedRitual);
   const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`;
+  const availability = priest ? buildAvailability(priest.id) : [];
+  const selectedAvailability = availability.find((date) => date.value === selectedDate);
+  const availableDates = availability.filter((date) => !date.booked).length;
+  const bookedDates = availability.filter((date) => date.booked).length;
+  const isDateBooked = Boolean(selectedAvailability?.booked);
+  const bookedTimeSlots = selectedDate
+    ? timeSlots.filter((_, index) => ((index + selectedDate.charCodeAt(9) + priest.id.length) % 4 === 0))
+    : [];
 
   const handleNext = () => {
     if (step < 6) setStep(step + 1);
@@ -215,8 +250,41 @@ const BookingModal = ({ isOpen, onClose, priest }: BookingModalProps) => {
           <div className="space-y-4">
             <h3 className="font-medium flex items-center gap-2">
               <Calendar className="w-5 h-5 text-primary" />
-              Select Date
+              Availability Calendar
             </h3>
+            <div className="grid grid-cols-2 gap-3">
+              <div className="rounded-xl border border-green-600/20 bg-green-50 p-3 text-green-800">
+                <p className="text-xs font-medium">Available</p>
+                <p className="text-2xl font-bold">{availableDates}</p>
+              </div>
+              <div className="rounded-xl border border-red-600/20 bg-red-50 p-3 text-red-800">
+                <p className="text-xs font-medium">Booked</p>
+                <p className="text-2xl font-bold">{bookedDates}</p>
+              </div>
+            </div>
+            <div className="grid grid-cols-3 gap-2 sm:grid-cols-7">
+              {availability.map((date) => (
+                <button
+                  type="button"
+                  key={date.value}
+                  onClick={() => {
+                    if (!date.booked) setSelectedDate(date.value);
+                  }}
+                  disabled={date.booked}
+                  className={`rounded-xl border p-2 text-center text-xs transition-all ${
+                    selectedDate === date.value
+                      ? "border-primary bg-primary text-primary-foreground"
+                      : date.booked
+                        ? "border-red-200 bg-red-50 text-red-700 opacity-70"
+                        : "border-green-200 bg-green-50 text-green-800 hover:border-primary/50"
+                  }`}
+                >
+                  <span className="block font-semibold">{date.weekday}</span>
+                  <span className="block">{date.label}</span>
+                  <span className="mt-1 block text-[10px]">{date.booked ? "Booked" : "Open"}</span>
+                </button>
+              ))}
+            </div>
             <input
               type="date"
               value={selectedDate}
@@ -224,6 +292,9 @@ const BookingModal = ({ isOpen, onClose, priest }: BookingModalProps) => {
               min={new Date().toISOString().split("T")[0]}
               className="w-full p-3 rounded-xl border-2 border-border focus:border-primary outline-none transition-colors"
             />
+            {isDateBooked && (
+              <p className="text-sm font-medium text-red-700">This date is already booked. Please choose an open date.</p>
+            )}
           </div>
         )}
 
@@ -238,13 +309,17 @@ const BookingModal = ({ isOpen, onClose, priest }: BookingModalProps) => {
                 <button
                   key={time}
                   onClick={() => setSelectedTime(time)}
+                  disabled={bookedTimeSlots.includes(time)}
                   className={`p-3 rounded-lg text-sm font-medium transition-all ${
-                    selectedTime === time
+                    bookedTimeSlots.includes(time)
+                      ? "bg-red-50 text-red-700 opacity-70"
+                      : selectedTime === time
                       ? "gradient-primary text-primary-foreground"
                       : "bg-muted hover:bg-muted/80"
                   }`}
                 >
                   {time}
+                  {bookedTimeSlots.includes(time) && <span className="mt-1 block text-[10px]">Booked</span>}
                 </button>
               ))}
             </div>
@@ -392,7 +467,7 @@ const BookingModal = ({ isOpen, onClose, priest }: BookingModalProps) => {
               disabled={
                 (step === 1 && !selectedRitual) ||
                 (step === 1 && !serviceMode) ||
-                (step === 2 && !selectedDate) ||
+                (step === 2 && (!selectedDate || isDateBooked)) ||
                 (step === 3 && !selectedTime)
               }
             >

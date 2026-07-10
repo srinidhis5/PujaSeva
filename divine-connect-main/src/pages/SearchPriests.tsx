@@ -17,13 +17,15 @@ import type { Priest } from "@/types/priest";
 
 const ritualTypes = [
   "All Rituals",
-  "Ganesh Puja",
-  "Satyanarayan",
-  "Wedding",
-  "Havan",
-  "Griha Pravesh",
-  "Navgraha",
-  "Rudrabhishek",
+  "Ganapathi Homam",
+  "Satyanarayana",
+  "Griha Pravesam",
+  "Navagraha Homam",
+  "Ayush Homam",
+  "Upanayanam",
+  "Vivaham",
+  "Shashtiabdapoorthi",
+  "Sathabhishekam",
 ];
 
 const priceRanges = [

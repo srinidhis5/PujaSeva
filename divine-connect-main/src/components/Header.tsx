@@ -13,7 +13,6 @@ const Header = () => {
     { path: "/", label: "Home" },
     { path: "/#pandits", label: "Pandits" },
     { path: "/#rituals", label: "Rituals" },
-    { path: "/#more", label: "More" },
   ];
 
   const isActive = (path: string) =>
