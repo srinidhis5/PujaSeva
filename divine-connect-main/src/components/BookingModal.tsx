@@ -25,15 +25,17 @@ const timeSlots = [
 ];
 
 const rituals = [
-  { id: "ganapathi-homam", name: "Ganapathi Homam", price: "2,500" },
-  { id: "satyanarayana-vratham", name: "Satyanarayana Puja / Vratham", price: "3,500" },
-  { id: "griha-pravesam", name: "Griha Pravesam", price: "5,500" },
-  { id: "navagraha-homam", name: "Navagraha Homam", price: "4,500" },
-  { id: "ayush-homam", name: "Ayush Homam", price: "4,500" },
-  { id: "upanayanam-poonal", name: "Upanayanam / Poonal", price: "12,000" },
-  { id: "vivaham-kalyanam", name: "Vivaham / Kalyanam", price: "15,000" },
-  { id: "shashtiabdapoorthi", name: "Shashtiabdapoorthi", price: "12,000" },
-  { id: "sathabhishekam", name: "Sathabhishekam", price: "12,000" },
+  { id: "ganapathi-homam", name: "Ganesh / Ganapathi Puja", price: "2,500" },
+  { id: "satyanarayana-vratham", name: "Satyanarayana Puja / Katha", price: "3,500" },
+  { id: "griha-pravesam", name: "Griha Pravesh / Griha Pravesam", price: "5,500" },
+  { id: "navagraha-homam", name: "Navagraha Shanti / Homam", price: "4,500" },
+  { id: "ayush-homam", name: "Ayush Homam / Ayushya Havan", price: "4,500" },
+  { id: "upanayanam-poonal", name: "Upanayanam / Janeu / Poonal", price: "12,000" },
+  { id: "namakarana-naamkaran", name: "Namakarana / Naamkaran", price: "2,500" },
+  { id: "aksharabhyasam-vidyarambham", name: "Aksharabhyasam / Vidyarambham", price: "2,500" },
+  { id: "vivaham-kalyanam", name: "Vivah / Vivaham / Kalyanam", price: "15,000" },
+  { id: "shashtiabdapoorthi", name: "Shashtiabdapoorthi / Ugraratha Shanti", price: "12,000" },
+  { id: "sathabhishekam", name: "Sathabhishekam / Bhima Ratha Shanti", price: "12,000" },
 ];
 
 const modeOptions = ["Physical", "Virtual", "Both"];

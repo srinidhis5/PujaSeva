@@ -4,9 +4,10 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { useAuth } from "@/context/AuthContext";
-import { updatePriest } from "@/lib/priests";
+import { fetchPriestById, updatePriest } from "@/lib/priests";
 import { toast } from "@/hooks/use-toast";
 import { useQueryClient } from "@tanstack/react-query";
+import type { Priest } from "@/types/priest";
 import type React from "react";
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
@@ -32,6 +33,23 @@ const MyProfile = () => {
   const [isLoading, setIsLoading] = useState(true);
   const [isSaving, setIsSaving] = useState(false);
 
+  const populateProfile = (priest: Partial<Priest> & Record<string, unknown>) => {
+    setPriestId(String(priest.id || user?.priestId || ""));
+    setName(String(priest.name || user?.name || ""));
+    setPhone(String(priest.phone || user?.phone || ""));
+    setEmail(String(priest.email || user?.email || ""));
+    setLocation(String(priest.location || ""));
+    setAddress(String(priest.address || ""));
+    setExperience(String(priest.experience || ""));
+    setSpecialties(Array.isArray(priest.specialties) ? priest.specialties.join(", ") : String(priest.specialties || ""));
+    setServiceModes(Array.isArray(priest.serviceModes) ? priest.serviceModes.join(", ") : String(priest.serviceModes || ""));
+    setLanguages(Array.isArray(priest.languages) ? priest.languages.join(", ") : String(priest.languages || ""));
+    setEducation(String(priest.education || ""));
+    setPriceRange(String(priest.priceRange || ""));
+    setBio(String(priest.bio || ""));
+    setImage(String(priest.image || ""));
+  };
+
   useEffect(() => {
     if (!user) {
       navigate("/login");
@@ -44,27 +62,18 @@ const MyProfile = () => {
 
     let cancelled = false;
     refreshMe()
-      .then((data) => {
+      .then(async (data) => {
         if (cancelled) return;
-        const priest = data?.priest as Record<string, unknown> | undefined;
+        let priest = data?.priest as (Partial<Priest> & Record<string, unknown>) | undefined;
+        const fallbackPriestId = String(priest?.id || data?.user?.priestId || user.priestId || "");
+        if (!priest && fallbackPriestId) {
+          priest = await fetchPriestById(fallbackPriestId);
+        }
         if (!priest) {
           setIsLoading(false);
           return;
         }
-        setPriestId(String(priest.id || user.priestId || ""));
-        setName(String(priest.name || user.name || ""));
-        setPhone(String(priest.phone || user.phone || ""));
-        setEmail(String(priest.email || user.email || ""));
-        setLocation(String(priest.location || ""));
-        setAddress(String(priest.address || ""));
-        setExperience(String(priest.experience || ""));
-        setSpecialties(Array.isArray(priest.specialties) ? priest.specialties.join(", ") : String(priest.specialties || ""));
-        setServiceModes(Array.isArray(priest.serviceModes) ? priest.serviceModes.join(", ") : String(priest.serviceModes || ""));
-        setLanguages(Array.isArray(priest.languages) ? priest.languages.join(", ") : String(priest.languages || ""));
-        setEducation(String(priest.education || ""));
-        setPriceRange(String(priest.priceRange || ""));
-        setBio(String(priest.bio || ""));
-        setImage(String(priest.image || ""));
+        populateProfile(priest);
         setIsLoading(false);
       })
       .catch(() => {

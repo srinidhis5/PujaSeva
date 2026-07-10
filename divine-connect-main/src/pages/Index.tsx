@@ -49,7 +49,7 @@ const Index = () => {
             alt="Hindu priest performing puja"
             className="h-full w-full scale-105 object-cover animate-soft-pulse"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-foreground/95 via-maroon/80 to-foreground/25" />
+          <div className="absolute inset-0 bg-gradient-to-r from-foreground/95 via-foreground/80 to-foreground/45" />
           <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-background to-transparent" />
         </div>
 
@@ -60,32 +60,15 @@ const Index = () => {
               Trusted Puja Booking
             </Badge>
 
-            <h1 className="mb-6 animate-slide-up font-serif text-4xl font-bold text-primary-foreground md:text-5xl lg:text-6xl">
+            <h1 className="mb-6 animate-slide-up font-serif text-4xl font-bold text-primary-foreground drop-shadow-[0_4px_18px_rgba(0,0,0,0.85)] md:text-5xl lg:text-6xl">
               Connect with Experienced <span className="text-gold">Priests</span> for Your{" "}
               <span className="text-gold">Sacred Rituals</span>
             </h1>
 
-            <p className="mb-8 animate-slide-up text-lg text-primary-foreground/90 md:text-xl" style={{ animationDelay: "0.1s" }}>
-              Find Hindu priests near you for Tamil Brahmin homams, vrathams, samskaras, and family ceremonies.
+            <p className="animate-slide-up text-lg text-primary-foreground drop-shadow-[0_3px_14px_rgba(0,0,0,0.85)] md:text-xl" style={{ animationDelay: "0.1s" }}>
+              Find Hindu priests across India for homams, havans, vrathams, samskaras, kathas, and family ceremonies.
               View real priest details, compare services, and book with clarity.
             </p>
-
-            <div className="flex animate-slide-up flex-col gap-3 sm:flex-row" style={{ animationDelay: "0.2s" }}>
-              <Button variant="hero" size="lg" asChild>
-                <Link to="/search">
-                  Find Pandits
-                  <ArrowRight className="h-4 w-4" />
-                </Link>
-              </Button>
-              <Button
-                variant="outline"
-                size="lg"
-                className="border-primary-foreground/60 bg-background/10 text-primary-foreground hover:bg-background hover:text-foreground"
-                asChild
-              >
-                <Link to="#rituals">View Rituals</Link>
-              </Button>
-            </div>
           </div>
         </div>
       </section>
@@ -121,10 +104,10 @@ const Index = () => {
           <div className="mb-8">
             <Badge variant="saffron" className="mb-4 border-saffron/40 bg-saffron text-primary-foreground">Explore</Badge>
             <h2 className="font-serif text-3xl font-bold home-force-title md:text-4xl">
-              Tamil Brahmin <span className="text-saffron">Rituals</span>
+              Hindu <span className="text-saffron">Rituals</span>
             </h2>
             <p className="mt-2 max-w-2xl text-muted-foreground">
-              Homams, vrathams, samskaras, annual observances, and milestone ceremonies with familiar Tamil Brahmin naming and customs.
+              Homams, havans, vrathams, kathas, samskaras, annual observances, and milestone ceremonies with South Indian and North Indian naming.
             </p>
           </div>
 

@@ -6,14 +6,13 @@ const Footer = () => {
     { label: "Find Priests", to: "/search" },
     { label: "Rituals", to: "/rituals" },
     { label: "Register as Priest", to: "/register-priest" },
-    { label: "Home", to: "/" },
   ];
 
   const popularServices = [
-    { label: "Ganesh Puja", to: "/rituals/ganesh-puja" },
-    { label: "Satyanarayan Katha", to: "/rituals/satyanarayan-katha" },
-    { label: "Wedding Ceremonies", to: "/rituals/wedding" },
-    { label: "Havan", to: "/rituals/havan" },
+    { label: "Ganesh / Ganapathi Puja", to: "/rituals/ganapathi-homam" },
+    { label: "Satyanarayana Puja", to: "/rituals/satyanarayana-vratham" },
+    { label: "Griha Pravesh", to: "/rituals/griha-pravesam" },
+    { label: "Vivah / Kalyanam", to: "/rituals/vivaham-kalyanam" },
   ];
 
   return (

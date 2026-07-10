@@ -17,13 +17,15 @@ import type { Priest } from "@/types/priest";
 
 const ritualTypes = [
   "All Rituals",
-  "Ganapathi Homam",
+  "Ganesh",
   "Satyanarayana",
-  "Griha Pravesam",
-  "Navagraha Homam",
+  "Griha Pravesh",
+  "Navagraha",
   "Ayush Homam",
   "Upanayanam",
-  "Vivaham",
+  "Naamkaran",
+  "Vidyarambham",
+  "Vivah",
   "Shashtiabdapoorthi",
   "Sathabhishekam",
 ];
